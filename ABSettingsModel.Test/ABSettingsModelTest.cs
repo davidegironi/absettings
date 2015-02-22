@@ -1,0 +1,35 @@
+﻿using System;
+using System.Configuration;
+using System.Linq;
+using NUnit.Framework;
+
+namespace AB.Settings.Model.Test
+{
+    [TestFixture]
+    public partial class ABSettingsModelTest
+    {
+
+        ABSettingsModel settingsmodel = null;
+
+        public ABSettingsModelTest()
+        {
+            settingsmodel = new ABSettingsModel(true);
+        }
+
+        private string GetRandomString(int length)
+        {
+            string ret = "";
+
+            string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            char[] stringT = new char[length];
+            Random random = new Random((int)System.DateTime.Now.Ticks);
+            for (int i = 0; i < stringT.Length; i++)
+            {
+                stringT[i] = chars[random.Next(chars.Length)];
+            }
+            ret = new String(stringT);
+
+            return ret;
+        }
+    }
+}

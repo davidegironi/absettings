@@ -1,0 +1,130 @@
+﻿#region License
+// Copyright (c) 2014 AvioBrain
+//                    Davide Gironi
+//
+// Please refer to LICENSE file for licensing information.
+#endregion
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Xml;
+using System.Xml.Serialization;
+using AB.Settings;
+using AB.Settings.Importer.Objects;
+
+namespace AB.Settings.Importer
+{
+    public class ABSettingsImportBuild
+    {
+        /// <summary>
+        /// Load a SettingsSchema from an external assembly and output it to a XML format
+        /// </summary>
+        /// <param name="assemblyFilename"></param>
+        /// <param name="assemblyStaticClass"></param>
+        /// <param name="loadStaticMethod"></param>
+        /// <param name="outputFilename"></param>
+        /// <param name="messages"></param>
+        internal static void LoadAndOutputSettings(string assemblyFilename, string assemblyStaticClass, string loadStaticMethod, string outputFilename, ref string messages)
+        {
+            messages = "";
+
+            if (!File.Exists(Path.GetFullPath(assemblyFilename)))
+            {
+                messages += "Can not load file \"" + assemblyFilename + "\"\n";
+                return;
+            }
+
+            //search for method on external assembly
+            string assemblyPath = assemblyFilename;
+            Assembly assembly = Assembly.LoadFrom(Path.GetFullPath(assemblyPath));
+            Type t = assembly.GetType(assemblyStaticClass);
+            if (t == null)
+            {
+                messages += "Can not find Assembly type \"" + assemblyStaticClass + "\"\n";
+                return;
+            }
+            MethodInfo m = t.GetMethod(loadStaticMethod);
+            if (m == null)
+            {
+                messages += "Can not find method \"" + loadStaticMethod + "\"\n";
+                return;
+            }
+
+            //invoke method to get setting schema
+            List<ABSettingsClient.SettingsSchema.Setting> settings = new List<ABSettingsClient.SettingsSchema.Setting>();
+            try
+            {
+                settings = (List<ABSettingsClient.SettingsSchema.Setting>)m.Invoke(null, null);
+            }
+            catch (Exception e)
+            {
+                messages += "Error running method \"" + loadStaticMethod + "\" on assembly \"" + assemblyFilename + "\"\n\n";
+                messages += "StackTrace:\n";
+                messages += e.ToString();
+                return;
+            }
+
+            //load the setting classes
+            SettingsImportXML settingsImportXML = new SettingsImportXML();
+            try
+            {
+                List<SettingsImportXMLApplications> settingsImportXMLApplications = new List<SettingsImportXMLApplications>();
+                foreach (var groupApplication in settings.GroupBy(q => q.ApplicationName))
+                {
+                    SettingsImportXMLApplications settingsImportXMLApplication = new SettingsImportXMLApplications();
+                    settingsImportXMLApplication.Name = groupApplication.Key;
+
+                    List<SettingsImportXMLModules> settingsImportXMLModules = new List<SettingsImportXMLModules>();
+                    foreach (var groupModule in groupApplication.GroupBy(q => q.ModuleName))
+                    {
+                        SettingsImportXMLModules settingsImportXMLModule = new SettingsImportXMLModules();
+                        settingsImportXMLModule.Name = groupModule.Key;
+
+                        List<SettingsImportXMLSettings> settingsImportXMLSettings = new List<SettingsImportXMLSettings>();
+                        foreach (var setting in groupModule)
+                        {
+                            SettingsImportXMLSettings settingsImportXMLSetting = new SettingsImportXMLSettings();
+                            settingsImportXMLSetting.Name = setting.SettingName;
+                            settingsImportXMLSetting.Description = setting.SettingDescription;
+                            settingsImportXMLSetting.Defaultvalue = setting.SettingDefaultvalue;
+                            settingsImportXMLSettings.Add(settingsImportXMLSetting);
+
+                            messages += "Output Setting \"" + setting.SettingName + "\" for Module \"" + groupModule.Key + "\" for Application \"" + groupApplication.Key + "\".\n";
+                        }
+
+                        settingsImportXMLModule.Settings = settingsImportXMLSettings;
+                        settingsImportXMLModules.Add(settingsImportXMLModule);
+                    }
+
+                    settingsImportXMLApplication.Modules = settingsImportXMLModules;
+                    settingsImportXMLApplications.Add(settingsImportXMLApplication);
+                }
+
+                settingsImportXML.Applications = settingsImportXMLApplications;
+            }
+            catch
+            {
+                messages += "Error reading setting schema\n";
+                return;
+            }
+
+            //serialize to file
+            try
+            {
+                //serialize object to xml
+                TextWriter textWriter = new StreamWriter(outputFilename);
+                XmlSerializer serializer = new XmlSerializer(typeof(SettingsImportXML));
+                serializer.Serialize(textWriter, settingsImportXML);
+                textWriter.ToString();
+            }
+            catch
+            {
+                messages += "Error serializing object and writing settings file\n";
+                return;
+            }
+        }
+    }
+}
