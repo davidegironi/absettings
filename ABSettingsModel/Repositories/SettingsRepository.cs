@@ -139,10 +139,11 @@ namespace AB.Settings.Model
         /// Check if Settings can be removed
         /// </summary>
         /// <param name="checkForeingKeys"></param>
+        /// <param name="excludedForeingKeys"></param>
         /// <param name="errors"></param>
         /// <param name="items"></param>
         /// <returns></returns>
-        public override bool CanRemove(bool checkForeingKeys, ref string[] errors, params set_settings[] items)
+        public override bool CanRemove(bool checkForeingKeys, string[] excludedForeingKeys, ref string[] errors, params set_settings[] items)
         {
             errors = new string[] { };
 
