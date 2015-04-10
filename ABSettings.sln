@@ -1,6 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2012
+# Visual Studio 2013
+VisualStudioVersion = 12.0.31101.0
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsClient", "ABSettingsClient\ABSettingsClient.csproj", "{7B19C2E9-22E3-4AA6-93E4-741C892ACE8E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsClient.Test", "ABSettingsClient.Test\ABSettingsClient.Test.csproj", "{F161415B-EE87-4C36-AF04-B856A2B0AFA5}"

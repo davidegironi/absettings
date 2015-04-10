@@ -148,7 +148,7 @@ namespace AB.Settings.Model
             errors = new string[] { };
 
             //do not check for foreings
-            bool ret = base.CanRemove(false, ref errors, items);
+            bool ret = base.CanRemove(false, excludedForeingKeys, ref errors, items);
             if (!ret)
                 return ret;
 
