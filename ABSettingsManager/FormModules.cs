@@ -14,7 +14,6 @@ using AB.Settings.Manager.Objects.View;
 using AB.Settings.Model;
 using AB.Settings.Model.Entity;
 using AB.UI.GHF;
-using AB.Utils.UI.Helpers;
 
 namespace AB.Settings.Manager
 {
@@ -95,13 +94,15 @@ namespace AB.Settings.Manager
 
         private void FormModules_Load(object sender, EventArgs e)
         {
+            IsBindingSourceLoading = true;
+
             //load applications combobox
-            comboBox_search_applications_id.Items.Clear();
-            foreach (set_applications a in settingsmodel.Applications.List().OrderBy(r => r.applications_name))
-            {
-                comboBox_search_applications_id.Items.Add(new ABComboBoxItem(a.applications_id.ToString(), a.applications_name));
-            }
+            comboBox_search_applications_id.DataSource = settingsmodel.Applications.List().Select(r => new { name = r.applications_name, r.applications_id }).OrderBy(r => r.name).ToArray();
+            comboBox_search_applications_id.DisplayMember = "name";
+            comboBox_search_applications_id.ValueMember = "applications_id";
             comboBox_search_applications_id.SelectedIndex = -1;
+
+            IsBindingSourceLoading = false;
 
             ReloadView();
         }
@@ -110,7 +111,7 @@ namespace AB.Settings.Manager
         {
             int applications_id = -1;
             if (comboBox_search_applications_id.SelectedIndex != -1)
-                applications_id = Convert.ToInt32(((ABComboBoxItem)comboBox_search_applications_id.SelectedItem).Id);
+                applications_id = Convert.ToInt32(comboBox_search_applications_id.SelectedValue.ToString());
 
             IEnumerable<VModules> vModules =
                 settingsmodel.Modules.List(
@@ -126,6 +127,9 @@ namespace AB.Settings.Manager
 
         private void comboBox_search_applications_id_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (IsBindingSourceLoading)
+                return;
+
             ReloadView();
         }
 
@@ -219,7 +223,7 @@ namespace AB.Settings.Manager
 
                 if (AddClick(tabElement_tabHome))
                 {
-                    ((set_modules)set_modulesBindingSource.Current).applications_id = Convert.ToInt32(((ABComboBoxItem)comboBox_search_applications_id.SelectedItem).Id); ;
+                    ((set_modules)set_modulesBindingSource.Current).applications_id = Convert.ToInt32(comboBox_search_applications_id.SelectedValue);
                 }
             }
         }

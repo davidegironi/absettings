@@ -17,7 +17,6 @@ using AB.Settings.Model.Entity;
 using AB.UI.GHF;
 using AB.UsersGroups.Model;
 using AB.UsersGroups.Model.Entity;
-using AB.Utils.UI.Helpers;
 
 namespace AB.Settings.Manager
 {
@@ -134,24 +133,21 @@ namespace AB.Settings.Manager
 
         private void FormSettings_Load(object sender, EventArgs e)
         {
+            IsBindingSourceLoading = true;
+
             //load applications combobox
-            comboBox_search_applications_id.Items.Clear();
-            foreach (set_applications a in settingsmodel.Applications.List().OrderBy(r => r.applications_name))
-            {
-                comboBox_search_applications_id.Items.Add(new ABComboBoxItem(a.applications_id.ToString(), a.applications_name));
-            }
+            comboBox_search_applications_id.DataSource = settingsmodel.Applications.List().Select(r => new { name = r.applications_name, r.applications_id }).OrderBy(r => r.name).ToArray();
+            comboBox_search_applications_id.DisplayMember = "name";
+            comboBox_search_applications_id.ValueMember = "applications_id";
             comboBox_search_applications_id.SelectedIndex = -1;
-            comboBox_search_applications_id_SelectedIndexChanged(sender, e);
 
             //load members users combobox
-            comboBox_tabValues_users.Items.Clear();
-            foreach (ugp_users a in usersgroupsmodel.Users.List().OrderBy(r => r.users_username))
-            {
-                comboBox_tabValues_users.Items.Add(new ABComboBoxItem(a.users_id.ToString(), a.users_username + " - " + a.users_displayname + " (" + a.users_id.ToString() + ")"));
-            }
+            comboBox_tabValues_users.DataSource = usersgroupsmodel.Users.List().Select(r => new { name = r.users_username + " - " + r.users_displayname + " (" + r.users_id.ToString() + ")", r.users_id }).OrderBy(r => r.name).ToArray();
+            comboBox_tabValues_users.DisplayMember = "name";
+            comboBox_tabValues_users.ValueMember = "users_id";
             comboBox_tabValues_users.SelectedIndex = -1;
-            comboBox_tabValues_users.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
-            comboBox_tabValues_users.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+
+            IsBindingSourceLoading = false;
 
             ReloadView();
         }
@@ -160,7 +156,7 @@ namespace AB.Settings.Manager
         {
             int modules_id = -1;
             if (comboBox_search_modules_id.SelectedIndex != -1)
-                modules_id = Convert.ToInt32(((ABComboBoxItem)comboBox_search_modules_id.SelectedItem).Id);
+                modules_id = Convert.ToInt32(comboBox_search_modules_id.SelectedValue);
 
             IEnumerable<VSettings> vSettings =
                 settingsmodel.Settings.List(
@@ -176,26 +172,31 @@ namespace AB.Settings.Manager
 
         private void comboBox_search_applications_id_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (IsBindingSourceLoading)
+                return;
+
             int applications_id = -1;
             if (comboBox_search_applications_id.SelectedIndex != -1)
-                applications_id = Convert.ToInt32(((ABComboBoxItem)comboBox_search_applications_id.SelectedItem).Id);
+                applications_id = Convert.ToInt32(comboBox_search_applications_id.SelectedValue.ToString());
+
+            IsBindingSourceLoading = true;
 
             //load combobox modules_id
-            comboBox_search_modules_id.Items.Clear();
-            if (applications_id != -1)
-            {
-                foreach (set_modules a in settingsmodel.Modules.List(r => r.applications_id == applications_id).OrderBy(r => r.modules_name))
-                {
-                    comboBox_search_modules_id.Items.Add(new ABComboBoxItem(a.modules_id.ToString(), a.modules_name));
-                }
-            }
+            comboBox_search_modules_id.DataSource = settingsmodel.Modules.List(r => r.applications_id == applications_id).Select(r => new { name = r.modules_name, r.modules_id }).OrderBy(r => r.name).ToArray();
+            comboBox_search_modules_id.DisplayMember = "name";
+            comboBox_search_modules_id.ValueMember = "modules_id";
             comboBox_search_modules_id.SelectedIndex = -1;
+
+            IsBindingSourceLoading = false;
 
             comboBox_search_modules_id_SelectedIndexChanged(sender, e);
         }
 
         private void comboBox_search_modules_id_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (IsBindingSourceLoading)
+                return;
+
             ReloadView();
         }
 
@@ -289,7 +290,7 @@ namespace AB.Settings.Manager
 
                 if (AddClick(tabElement_tabHome))
                 {
-                    ((set_settings)set_settingsBindingSource.Current).modules_id = Convert.ToInt32(((ABComboBoxItem)comboBox_search_modules_id.SelectedItem).Id); ;
+                    ((set_settings)set_settingsBindingSource.Current).modules_id = Convert.ToInt32(comboBox_search_modules_id.SelectedValue);
                 }
             }
         }
@@ -357,7 +358,7 @@ namespace AB.Settings.Manager
                 if(((set_settingsvalues)ret).users_id != null)
                 {
                     radioButton_tabValues_users.Checked = true;
-                    ABComboBoxItem.SelectItemById(comboBox_tabValues_users, ((set_settingsvalues)ret).users_id);
+                    comboBox_tabValues_users.SelectedValue = ((set_settingsvalues)ret).users_id;
                 }
             }
 
@@ -393,7 +394,7 @@ namespace AB.Settings.Manager
         {
             if (radioButton_tabValues_users.Checked && comboBox_tabValues_users.SelectedIndex != -1)
             {
-                ((set_settingsvalues)item).users_id = Convert.ToInt32(((ABComboBoxItem)comboBox_tabValues_users.SelectedItem).Id);
+                ((set_settingsvalues)item).users_id = Convert.ToInt32(comboBox_tabValues_users.SelectedValue);
             }
 
             ABUIGHFData.Add<set_settingsvalues, ABSettingsModel>(settingsmodel.SettingsValues, item);

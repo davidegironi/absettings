@@ -52,10 +52,10 @@
             this.textBox_filter_name = new System.Windows.Forms.TextBox();
             this.panel_filters = new System.Windows.Forms.Panel();
             this.dataGridView_main = new System.Windows.Forms.DataGridView();
+            this.panel_list = new System.Windows.Forms.Panel();
             this.modulesidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.nameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.vModulesBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.panel_list = new System.Windows.Forms.Panel();
             modules_idLabel = new System.Windows.Forms.Label();
             modules_nameLabel = new System.Windows.Forms.Label();
             this.panel_tabHome_updates.SuspendLayout();
@@ -66,8 +66,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.set_modulesBindingSource)).BeginInit();
             this.panel_filters.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView_main)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.vModulesBindingSource)).BeginInit();
             this.panel_list.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.vModulesBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // modules_idLabel
@@ -280,6 +280,15 @@
             this.dataGridView_main.Size = new System.Drawing.Size(334, 418);
             this.dataGridView_main.TabIndex = 2;
             // 
+            // panel_list
+            // 
+            this.panel_list.Controls.Add(this.dataGridView_main);
+            this.panel_list.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel_list.Location = new System.Drawing.Point(0, 94);
+            this.panel_list.Name = "panel_list";
+            this.panel_list.Size = new System.Drawing.Size(334, 418);
+            this.panel_list.TabIndex = 8;
+            // 
             // modulesidDataGridViewTextBoxColumn
             // 
             this.modulesidDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
@@ -300,15 +309,6 @@
             // vModulesBindingSource
             // 
             this.vModulesBindingSource.DataSource = typeof(AB.Settings.Manager.Objects.View.VModules);
-            // 
-            // panel_list
-            // 
-            this.panel_list.Controls.Add(this.dataGridView_main);
-            this.panel_list.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel_list.Location = new System.Drawing.Point(0, 94);
-            this.panel_list.Name = "panel_list";
-            this.panel_list.Size = new System.Drawing.Size(334, 418);
-            this.panel_list.TabIndex = 8;
             // 
             // FormModules
             // 
@@ -333,8 +333,8 @@
             this.panel_filters.ResumeLayout(false);
             this.panel_filters.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView_main)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.vModulesBindingSource)).EndInit();
             this.panel_list.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.vModulesBindingSource)).EndInit();
             this.ResumeLayout(false);
 
         }

@@ -68,9 +68,6 @@
     <Reference Include="ABUsersGroupsModel">
       <HintPath>..\packages\Ext\ABUsersGroupsModel\ABUsersGroupsModel.dll</HintPath>
     </Reference>
-    <Reference Include="ABUtilsUI">
-      <HintPath>..\packages\Ext\ABUtilsUI\ABUtilsUI.dll</HintPath>
-    </Reference>
     <Reference Include="IABUserLogin">
       <HintPath>..\packages\Ext\ABUIGHF\IABUserLogin.dll</HintPath>
     </Reference>
@@ -207,9 +204,6 @@
       <Project>{ddb209a0-0796-4e61-86e6-03d701bf407b}</Project>
       <Name>ABSettingsModel</Name>
     </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
