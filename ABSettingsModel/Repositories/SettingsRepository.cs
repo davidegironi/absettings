@@ -69,7 +69,7 @@ namespace AB.Settings.Model
 
                 if (ret)
                 {
-                    if (List(r => r.modules_id == item.modules_id && r.settings_name == item.settings_name).Count() > 0)
+                    if (Any(r => r.modules_id == item.modules_id && r.settings_name == item.settings_name))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "Setting already inserted." }).ToArray();
@@ -120,7 +120,7 @@ namespace AB.Settings.Model
 
                 if (ret)
                 {
-                    if (List(r => r.settings_id != item.settings_id && r.modules_id == item.modules_id && r.settings_name == item.settings_name).Count() > 0)
+                    if (Any(r => r.settings_id != item.settings_id && r.modules_id == item.modules_id && r.settings_name == item.settings_name))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "Setting already inserted." }).ToArray();

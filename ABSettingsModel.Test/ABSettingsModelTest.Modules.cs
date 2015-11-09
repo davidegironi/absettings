@@ -100,7 +100,7 @@ namespace AB.Settings.Model.Test
 
             modules2.modules_name = modules_name;
             Assert.IsFalse(settingsmodel.Modules.CanUpdate(modules2));
-            modules2 = settingsmodel.Modules.List(r => r.modules_name == modules_name2).FirstOrDefault();
+            modules2 = settingsmodel.Modules.FirstOrDefault(r => r.modules_name == modules_name2);
 
             settingsmodel.Modules.Remove(modules);
             settingsmodel.Modules.Remove(modules2);

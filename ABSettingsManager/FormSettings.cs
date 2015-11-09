@@ -5,18 +5,17 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Windows.Forms;
 using AB.Data.Model.Helpers;
 using AB.Settings.Manager.Objects.View;
 using AB.Settings.Model;
 using AB.Settings.Model.Entity;
 using AB.UI.GHF;
 using AB.UsersGroups.Model;
-using AB.UsersGroups.Model.Entity;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace AB.Settings.Manager
 {
@@ -311,10 +310,10 @@ namespace AB.Settings.Manager
         }
 
         #endregion
-    
+
 
         #region tabValues
-        
+
         private object GetDataSourceList_tabValues()
         {
             object ret = null;
@@ -339,7 +338,7 @@ namespace AB.Settings.Manager
 
             foreach (VSettingsvalues r in vSettingsMembers)
             {
-                r.user = (r.users_id != null ? (usersgroupsmodel.Users.List(x => x.users_id == r.users_id).FirstOrDefault() != null ? usersgroupsmodel.Users.List(x => x.users_id == r.users_id).FirstOrDefault().users_username + " (" + r.users_id + ")" : "/") : "/");
+                r.user = (r.users_id != null ? (usersgroupsmodel.Users.FirstOrDefault(x => x.users_id == r.users_id) != null ? usersgroupsmodel.Users.FirstOrDefault(x => x.users_id == r.users_id).users_username + " (" + r.users_id + ")" : "/") : "/");
             }
 
             ret = ABDataTableUtils.ToDataTable<VSettingsvalues>(vSettingsMembers);
@@ -355,7 +354,7 @@ namespace AB.Settings.Manager
             comboBox_tabValues_users.SelectedIndex = -1;
             if (ret != null)
             {
-                if(((set_settingsvalues)ret).users_id != null)
+                if (((set_settingsvalues)ret).users_id != null)
                 {
                     radioButton_tabValues_users.Checked = true;
                     comboBox_tabValues_users.SelectedValue = ((set_settingsvalues)ret).users_id;
@@ -389,7 +388,7 @@ namespace AB.Settings.Manager
                 }
             }
         }
-        
+
         private void Add_tabValues(object item)
         {
             if (radioButton_tabValues_users.Checked && comboBox_tabValues_users.SelectedIndex != -1)
@@ -399,7 +398,7 @@ namespace AB.Settings.Manager
 
             ABUIGHFData.Add<set_settingsvalues, ABSettingsModel>(settingsmodel.SettingsValues, item);
         }
-        
+
         private void Remove_tabValues(object item)
         {
             ABUIGHFData.Remove<set_settingsvalues, ABSettingsModel>(settingsmodel.SettingsValues, item);
@@ -416,7 +415,7 @@ namespace AB.Settings.Manager
                 }
             }
         }
-        
+
         private void radioButton_tabValues_all_CheckedChanged(object sender, EventArgs e)
         {
             if (tabElement_tabValues.CurrentEditingMode == EditingMode.C)

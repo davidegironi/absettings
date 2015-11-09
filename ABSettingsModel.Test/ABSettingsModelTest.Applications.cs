@@ -68,7 +68,7 @@ namespace AB.Settings.Model.Test
 
             applications2.applications_name = applications_name;
             Assert.IsFalse(settingsmodel.Applications.CanUpdate(applications2));
-            applications2 = settingsmodel.Applications.List(r => r.applications_name == applications_name2).FirstOrDefault();
+            applications2 = settingsmodel.Applications.FirstOrDefault(r => r.applications_name == applications_name2);
 
             settingsmodel.Applications.Remove(applications);
             settingsmodel.Applications.Remove(applications2);

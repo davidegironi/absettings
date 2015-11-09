@@ -1,12 +1,12 @@
-﻿using System.Configuration;
-using System.Linq;
-using NUnit.Framework;
-using System.Collections.Generic;
-using AB.Settings.Model;
+﻿using AB.Settings.Model;
+using AB.Settings.Model.Entity;
 using AB.UsersGroups.Model;
 using AB.UsersGroups.Model.Entity;
-using AB.Settings.Model.Entity;
+using NUnit.Framework;
 using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
 
 namespace AB.Settings.Test
 {
@@ -50,13 +50,13 @@ namespace AB.Settings.Test
             {
                 applications_name = "Test_App4"
             });
-            applications_id = applications_id = settingsmodel.Applications.List(r => r.applications_name == "Test_App4").FirstOrDefault().applications_id;
+            applications_id = applications_id = settingsmodel.Applications.FirstOrDefault(r => r.applications_name == "Test_App4").applications_id;
             settingsmodel.Modules.Add(new set_modules()
             {
                 applications_id = applications_id,
                 modules_name = "Test_A4Module1"
             });
-            modules_id = settingsmodel.Modules.List(r => r.applications_id == applications_id && r.modules_name == "Test_A4Module1").FirstOrDefault().modules_id;
+            modules_id = settingsmodel.Modules.FirstOrDefault(r => r.applications_id == applications_id && r.modules_name == "Test_A4Module1").modules_id;
             settingsmodel.Settings.Add(new set_settings()
             {
                 modules_id = modules_id,
@@ -77,7 +77,7 @@ namespace AB.Settings.Test
                 applications_id = applications_id,
                 modules_name = "Test_A4Module2"
             });
-            modules_id = settingsmodel.Modules.List(r => r.applications_id == applications_id && r.modules_name == "Test_A4Module2").FirstOrDefault().modules_id;
+            modules_id = settingsmodel.Modules.FirstOrDefault(r => r.applications_id == applications_id && r.modules_name == "Test_A4Module2").modules_id;
             settingsmodel.Settings.Add(new set_settings()
             {
                 modules_id = modules_id,
@@ -157,8 +157,8 @@ namespace AB.Settings.Test
         [Test]
         public void HasSettingValue1()
         {
-            int settings_id = settingsmodel.Settings.List(r => r.settings_name == "Test_A4M1Set1").FirstOrDefault().settings_id;
-            int users_id1 = usersgroupsmodel.Users.List(r => r.users_username == "Test_User4").FirstOrDefault().users_id;
+            int settings_id = settingsmodel.Settings.FirstOrDefault(r => r.settings_name == "Test_A4M1Set1").settings_id;
+            int users_id1 = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == "Test_User4").users_id;
 
             settingsmodel.SettingsValues.Remove(settingsmodel.SettingsValues.List(r => r.settings_id == settings_id).ToArray());
 
@@ -179,8 +179,8 @@ namespace AB.Settings.Test
         [Test]
         public void GetSettingValue1()
         {
-            int settings_id = settingsmodel.Settings.List(r => r.settings_name == "Test_A4M1Set1").FirstOrDefault().settings_id;
-            int users_id1 = usersgroupsmodel.Users.List(r => r.users_username == "Test_User4").FirstOrDefault().users_id;
+            int settings_id = settingsmodel.Settings.FirstOrDefault(r => r.settings_name == "Test_A4M1Set1").settings_id;
+            int users_id1 = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == "Test_User4").users_id;
 
             settingsmodel.SettingsValues.Remove(settingsmodel.SettingsValues.List(r => r.settings_id == settings_id).ToArray());
 
@@ -210,8 +210,8 @@ namespace AB.Settings.Test
         [Test]
         public void SetSettingValue1()
         {
-            int settings_id = settingsmodel.Settings.List(r => r.settings_name == "Test_A4M1Set1").FirstOrDefault().settings_id;
-            int users_id1 = usersgroupsmodel.Users.List(r => r.users_username == "Test_User4").FirstOrDefault().users_id;
+            int settings_id = settingsmodel.Settings.FirstOrDefault(r => r.settings_name == "Test_A4M1Set1").settings_id;
+            int users_id1 = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == "Test_User4").users_id;
 
             settingsmodel.SettingsValues.Remove(settingsmodel.SettingsValues.List(r => r.settings_id == settings_id).ToArray());
 
@@ -226,8 +226,8 @@ namespace AB.Settings.Test
         [Test]
         public void RemoveSettingValue1()
         {
-            int settings_id1 = settingsmodel.Settings.List(r => r.settings_name == "Test_A4M1Set1").FirstOrDefault().settings_id;
-            int users_id1 = usersgroupsmodel.Users.List(r => r.users_username == "Test_User4").FirstOrDefault().users_id;
+            int settings_id1 = settingsmodel.Settings.FirstOrDefault(r => r.settings_name == "Test_A4M1Set1").settings_id;
+            int users_id1 = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == "Test_User4").users_id;
 
             settingsmodel.SettingsValues.Remove(settingsmodel.SettingsValues.List(r => r.settings_id == settings_id1).ToArray());
 
@@ -255,11 +255,11 @@ namespace AB.Settings.Test
         [Test]
         public void GetUserSettings1()
         {
-            int modules_id1 = settingsmodel.Settings.List(r => r.settings_name == "Test_A4M1Set1").FirstOrDefault().modules_id;
-            int settings_id1 = settingsmodel.Settings.List(r => r.settings_name == "Test_A4M1Set1").FirstOrDefault().settings_id;
-            int settings_id2 = settingsmodel.Settings.List(r => r.settings_name == "Test_A4M1Set2").FirstOrDefault().settings_id;
-            int users_id1 = usersgroupsmodel.Users.List(r => r.users_username == "Test_User4").FirstOrDefault().users_id;
-            int users_id2 = usersgroupsmodel.Users.List(r => r.users_username == "Test_User5").FirstOrDefault().users_id;
+            int modules_id1 = settingsmodel.Settings.FirstOrDefault(r => r.settings_name == "Test_A4M1Set1").modules_id;
+            int settings_id1 = settingsmodel.Settings.FirstOrDefault(r => r.settings_name == "Test_A4M1Set1").settings_id;
+            int settings_id2 = settingsmodel.Settings.FirstOrDefault(r => r.settings_name == "Test_A4M1Set2").settings_id;
+            int users_id1 = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == "Test_User4").users_id;
+            int users_id2 = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == "Test_User5").users_id;
 
             settingsmodel.SettingsValues.Remove(settingsmodel.SettingsValues.List(r => r.settings_id == settings_id1).ToArray());
             settingsmodel.SettingsValues.Remove(settingsmodel.SettingsValues.List(r => r.settings_id == settings_id2).ToArray());

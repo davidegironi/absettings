@@ -33,7 +33,7 @@ namespace AB.Settings.Model
 
             foreach (set_settingsvalues item in items)
             {
-                if (List(r => r.settings_id == item.settings_id && r.users_id == item.users_id).Count() > 0)
+                if (Any(r => r.settings_id == item.settings_id && r.users_id == item.users_id))
                 {
                     ret = false;
                     errors = errors.Concat(new string[] { "Setting value already inserted." }).ToArray();

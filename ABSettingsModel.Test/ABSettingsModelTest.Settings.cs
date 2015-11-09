@@ -1,7 +1,4 @@
-﻿using System;
-using System.Configuration;
-using System.Linq;
-using AB.Settings.Model.Entity;
+﻿using AB.Settings.Model.Entity;
 using NUnit.Framework;
 
 namespace AB.Settings.Model.Test
@@ -127,7 +124,7 @@ namespace AB.Settings.Model.Test
 
             settings2.settings_name = settings_name;
             Assert.IsFalse(settingsmodel.Settings.CanUpdate(settings2));
-            settings2 = settingsmodel.Settings.List(r => r.settings_name == settings_name2).FirstOrDefault();
+            settings2 = settingsmodel.Settings.FirstOrDefault(r => r.settings_name == settings_name2);
 
             settingsmodel.Settings.Remove(settings);
             settingsmodel.Settings.Remove(settings2);

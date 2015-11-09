@@ -5,13 +5,13 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Settings.Importer.Objects;
+using AB.Settings.Model;
+using AB.Settings.Model.Entity;
 using System;
 using System.IO;
 using System.Linq;
 using System.Xml.Serialization;
-using AB.Settings.Importer.Objects;
-using AB.Settings.Model;
-using AB.Settings.Model.Entity;
 
 namespace AB.Settings.Importer
 {
@@ -32,9 +32,9 @@ namespace AB.Settings.Importer
             foreach (SettingsImportXMLApplications application in settingsimport.Applications)
             {
                 int applications_id = -1;
-                if (settingsmodel.Applications.List(r => r.applications_name == application.Name).Count() > 0)
+                if (settingsmodel.Applications.Any(r => r.applications_name == application.Name))
                 {
-                    applications_id = settingsmodel.Applications.List(r => r.applications_name == application.Name).FirstOrDefault().applications_id;
+                    applications_id = settingsmodel.Applications.FirstOrDefault(r => r.applications_name == application.Name).applications_id;
                     messages += "Already inserted: Application \"" + application.Name + "\".\n";
                 }
                 else
@@ -66,9 +66,9 @@ namespace AB.Settings.Importer
                     foreach (SettingsImportXMLModules module in application.Modules)
                     {
                         int modules_id = -1;
-                        if (settingsmodel.Modules.List(r => r.modules_name == module.Name && r.applications_id == applications_id).Count() > 0)
+                        if (settingsmodel.Modules.Any(r => r.modules_name == module.Name && r.applications_id == applications_id))
                         {
-                            modules_id = settingsmodel.Modules.List(r => r.modules_name == module.Name && r.applications_id == applications_id).FirstOrDefault().modules_id;
+                            modules_id = settingsmodel.Modules.FirstOrDefault(r => r.modules_name == module.Name && r.applications_id == applications_id).modules_id;
                             messages += "Already inserted: Module \"" + module.Name + "\" for Application \"" + application.Name + "\".\n";
                         }
                         else
@@ -100,9 +100,9 @@ namespace AB.Settings.Importer
                             foreach (SettingsImportXMLSettings setting in module.Settings)
                             {
                                 int settings_id = -1;
-                                if (settingsmodel.Settings.List(r => r.settings_name == setting.Name && r.modules_id == modules_id).Count() > 0)
+                                if (settingsmodel.Settings.Any(r => r.settings_name == setting.Name && r.modules_id == modules_id))
                                 {
-                                    settings_id = settingsmodel.Settings.List(r => r.settings_name == setting.Name && r.modules_id == modules_id).FirstOrDefault().settings_id;
+                                    settings_id = settingsmodel.Settings.FirstOrDefault(r => r.settings_name == setting.Name && r.modules_id == modules_id).settings_id;
                                     messages += "Already inserted: Setting \"" + setting.Name + "\" for Module \"" + module.Name + "\" for Application \"" + application.Name + "\".\n";
                                 }
                                 else
