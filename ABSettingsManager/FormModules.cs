@@ -61,8 +61,8 @@ namespace AB.Settings.Manager
                 PanelActions = panel_tabHome_actions,
                 PanelUpdates = panel_tabHome_updates,
 
-                BindingSourceList = vModulesBindingSource,
-                GetDataSourceList = GetDataSource_main,
+                ParentBindingSourceList = vModulesBindingSource,
+                GetParentDataSourceList = GetDataSource_main,
 
                 BindingSourceEdit = set_modulesBindingSource,
                 GetDataSourceEdit = GetDataSourceEdit_tabHome,
