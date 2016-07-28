@@ -72,7 +72,7 @@ namespace AB.Settings.Model.Test
             Assert.IsFalse(settingsmodel.SettingsValues.CanUpdate(settingsvalues));
 
             settingsmodel.SettingsValues.Remove(settingsvalues);
-
+            
             settingsmodel.Settings.Remove(settings);
             settingsmodel.Modules.Remove(modules);
             settingsmodel.Applications.Remove(applications);

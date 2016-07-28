@@ -1,14 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2013
-VisualStudioVersion = 12.0.31101.0
+# Visual Studio 14
+VisualStudioVersion = 14.0.25420.1
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsClient", "ABSettingsClient\ABSettingsClient.csproj", "{7B19C2E9-22E3-4AA6-93E4-741C892ACE8E}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsClient.Test", "ABSettingsClient.Test\ABSettingsClient.Test.csproj", "{F161415B-EE87-4C36-AF04-B856A2B0AFA5}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsClient.TestConsole", "ABSettingsClient.TestConsole\ABSettingsClient.TestConsole.csproj", "{6205DCC3-0E43-4A9F-8B56-2AE937F9BF66}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsManager", "ABSettingsManager\ABSettingsManager.csproj", "{C600304B-0157-4CF1-BED5-C72EA6BF5815}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsModel", "ABSettingsModel\ABSettingsModel.csproj", "{DDB209A0-0796-4E61-86E6-03D701BF407B}"
@@ -16,12 +10,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsModel.Test", "ABSettingsModel.Test\ABSettingsModel.Test.csproj", "{726282DD-A459-48B8-97E4-DD50C0B453D5}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsModel.TestConsole", "ABSettingsModel.TestConsole\ABSettingsModel.TestConsole.csproj", "{BC2F316A-3219-43C5-9765-305AEC3C613F}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersGroupsModelExtCall_SM1", "ABUsersGroupsModelExtCall_SM1\ABUsersGroupsModelExtCall_SM1.csproj", "{D8AAD328-09FF-4069-99AD-8B5AD966855F}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersGroupsModelExtCall_SM1.Test", "ABUsersGroupsModelExtCall_SM1.Test\ABUsersGroupsModelExtCall_SM1.Test.csproj", "{E2234DBA-C665-49A0-91FF-3956C8F7C17D}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersGroupsModelExtCall_SM1.TestConsole", "ABUsersGroupsModelExtCall_SM1.TestConsole\ABUsersGroupsModelExtCall_SM1.TestConsole.csproj", "{5B9CC3FD-9DE4-4342-A819-E8DCD6AA7FA3}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsImportBuilder.Sample", "ABSettingsImportBuilder.Sample\ABSettingsImportBuilder.Sample.csproj", "{CF362E4B-7947-438C-A8B5-0B48D3B84839}"
 EndProject
@@ -37,18 +25,6 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{7B19C2E9-22E3-4AA6-93E4-741C892ACE8E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{7B19C2E9-22E3-4AA6-93E4-741C892ACE8E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{7B19C2E9-22E3-4AA6-93E4-741C892ACE8E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{7B19C2E9-22E3-4AA6-93E4-741C892ACE8E}.Release|Any CPU.Build.0 = Release|Any CPU
-		{F161415B-EE87-4C36-AF04-B856A2B0AFA5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F161415B-EE87-4C36-AF04-B856A2B0AFA5}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F161415B-EE87-4C36-AF04-B856A2B0AFA5}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F161415B-EE87-4C36-AF04-B856A2B0AFA5}.Release|Any CPU.Build.0 = Release|Any CPU
-		{6205DCC3-0E43-4A9F-8B56-2AE937F9BF66}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{6205DCC3-0E43-4A9F-8B56-2AE937F9BF66}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{6205DCC3-0E43-4A9F-8B56-2AE937F9BF66}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{6205DCC3-0E43-4A9F-8B56-2AE937F9BF66}.Release|Any CPU.Build.0 = Release|Any CPU
 		{C600304B-0157-4CF1-BED5-C72EA6BF5815}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{C600304B-0157-4CF1-BED5-C72EA6BF5815}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C600304B-0157-4CF1-BED5-C72EA6BF5815}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -65,18 +41,6 @@ Global
 		{BC2F316A-3219-43C5-9765-305AEC3C613F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BC2F316A-3219-43C5-9765-305AEC3C613F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BC2F316A-3219-43C5-9765-305AEC3C613F}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D8AAD328-09FF-4069-99AD-8B5AD966855F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D8AAD328-09FF-4069-99AD-8B5AD966855F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D8AAD328-09FF-4069-99AD-8B5AD966855F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D8AAD328-09FF-4069-99AD-8B5AD966855F}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E2234DBA-C665-49A0-91FF-3956C8F7C17D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E2234DBA-C665-49A0-91FF-3956C8F7C17D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E2234DBA-C665-49A0-91FF-3956C8F7C17D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E2234DBA-C665-49A0-91FF-3956C8F7C17D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{5B9CC3FD-9DE4-4342-A819-E8DCD6AA7FA3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5B9CC3FD-9DE4-4342-A819-E8DCD6AA7FA3}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5B9CC3FD-9DE4-4342-A819-E8DCD6AA7FA3}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{5B9CC3FD-9DE4-4342-A819-E8DCD6AA7FA3}.Release|Any CPU.Build.0 = Release|Any CPU
 		{CF362E4B-7947-438C-A8B5-0B48D3B84839}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{CF362E4B-7947-438C-A8B5-0B48D3B84839}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CF362E4B-7947-438C-A8B5-0B48D3B84839}.Release|Any CPU.ActiveCfg = Release|Any CPU

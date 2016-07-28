@@ -124,11 +124,10 @@ namespace AB.Settings.Model.Test
 
             settings2.settings_name = settings_name;
             Assert.IsFalse(settingsmodel.Settings.CanUpdate(settings2));
-            settings2 = settingsmodel.Settings.FirstOrDefault(r => r.settings_name == settings_name2);
 
-            settingsmodel.Settings.Remove(settings);
-            settingsmodel.Settings.Remove(settings2);
-            settingsmodel.Modules.Remove(modules);
+            settingsmodel.Settings.Remove(settingsmodel.Settings.Find(settings.settings_id));
+            settingsmodel.Settings.Remove(settingsmodel.Settings.FirstOrDefault(r => r.settings_name == settings_name2));
+            settingsmodel.Modules.Remove(settingsmodel.Modules.Find(modules.modules_id));
             settingsmodel.Applications.Remove(applications);
         }
 
@@ -163,7 +162,9 @@ namespace AB.Settings.Model.Test
             settingsmodel.SettingsValues.Remove(settingsvalues);
 
             settingsmodel.Settings.Remove(settings);
+            modules = settingsmodel.Modules.Find(modules.modules_id);
             settingsmodel.Modules.Remove(modules);
+            applications = settingsmodel.Applications.Find(applications.applications_id);
             settingsmodel.Applications.Remove(applications);
         }
     }

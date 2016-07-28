@@ -1,7 +1,4 @@
-﻿using System;
-using System.Configuration;
-using System.Linq;
-using AB.Settings.Model.Entity;
+﻿using AB.Settings.Model.Entity;
 using NUnit.Framework;
 
 namespace AB.Settings.Model.Test
@@ -68,10 +65,9 @@ namespace AB.Settings.Model.Test
 
             applications2.applications_name = applications_name;
             Assert.IsFalse(settingsmodel.Applications.CanUpdate(applications2));
-            applications2 = settingsmodel.Applications.FirstOrDefault(r => r.applications_name == applications_name2);
 
-            settingsmodel.Applications.Remove(applications);
-            settingsmodel.Applications.Remove(applications2);
+            settingsmodel.Applications.Remove(settingsmodel.Applications.Find(applications.applications_id));
+            settingsmodel.Applications.Remove(settingsmodel.Applications.FirstOrDefault(r => r.applications_name == applications_name2));
         }
 
         [Test]
@@ -96,6 +92,7 @@ namespace AB.Settings.Model.Test
 
             Assert.IsTrue(settingsmodel.Applications.CanRemove(applications));
 
+            applications = settingsmodel.Applications.Find(applications.applications_id);
             settingsmodel.Applications.Remove(applications);
         }
     }

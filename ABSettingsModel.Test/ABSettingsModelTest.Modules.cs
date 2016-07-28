@@ -1,7 +1,4 @@
-﻿using System;
-using System.Configuration;
-using System.Linq;
-using AB.Settings.Model.Entity;
+﻿using AB.Settings.Model.Entity;
 using NUnit.Framework;
 
 namespace AB.Settings.Model.Test
@@ -135,7 +132,9 @@ namespace AB.Settings.Model.Test
 
             Assert.IsTrue(settingsmodel.Modules.CanRemove(modules));
 
+            modules = settingsmodel.Modules.Find(modules.modules_id);
             settingsmodel.Modules.Remove(modules);
+            applications = settingsmodel.Applications.Find(applications.applications_id);
             settingsmodel.Applications.Remove(applications);
         }
     }
