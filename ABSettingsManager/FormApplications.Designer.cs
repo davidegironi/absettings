@@ -32,6 +32,7 @@
             System.Windows.Forms.Label applications_idLabel;
             System.Windows.Forms.Label applications_nameLabel;
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormApplications));
             this.panel_tabHome_updates = new System.Windows.Forms.Panel();
             this.button_tabHome_save = new System.Windows.Forms.Button();
@@ -46,13 +47,11 @@
             this.set_applicationsBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.applications_idTextBox = new System.Windows.Forms.TextBox();
             this.tabControl_main = new System.Windows.Forms.TabControl();
-            this.textBox_filter_name = new System.Windows.Forms.TextBox();
-            this.textBox_filter_applications_id = new System.Windows.Forms.TextBox();
-            this.dataGridView_main = new System.Windows.Forms.DataGridView();
-            this.applicationsidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.nameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.vApplicationsBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.panel_list = new System.Windows.Forms.Panel();
+            this.advancedDataGridView_main = new Zuby.ADGV.AdvancedDataGridView();
+            this.applicationsidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.nameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel_filters = new System.Windows.Forms.Panel();
             applications_idLabel = new System.Windows.Forms.Label();
             applications_nameLabel = new System.Windows.Forms.Label();
@@ -62,10 +61,9 @@
             this.panel_tabHome_data.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.set_applicationsBindingSource)).BeginInit();
             this.tabControl_main.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView_main)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.vApplicationsBindingSource)).BeginInit();
             this.panel_list.SuspendLayout();
-            this.panel_filters.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_main)).BeginInit();
             this.SuspendLayout();
             // 
             // applications_idLabel
@@ -206,53 +204,61 @@
             this.tabControl_main.Size = new System.Drawing.Size(400, 512);
             this.tabControl_main.TabIndex = 9;
             // 
-            // textBox_filter_name
+            // vApplicationsBindingSource
             // 
-            this.textBox_filter_name.Location = new System.Drawing.Point(59, 12);
-            this.textBox_filter_name.Name = "textBox_filter_name";
-            this.textBox_filter_name.Size = new System.Drawing.Size(100, 20);
-            this.textBox_filter_name.TabIndex = 1;
-            this.textBox_filter_name.TextChanged += new System.EventHandler(this.textBox_filter_name_TextChanged);
+            this.vApplicationsBindingSource.DataSource = typeof(AB.Settings.Manager.Objects.View.VApplications);
             // 
-            // textBox_filter_applications_id
+            // panel_list
             // 
-            this.textBox_filter_applications_id.Location = new System.Drawing.Point(3, 12);
-            this.textBox_filter_applications_id.Name = "textBox_filter_applications_id";
-            this.textBox_filter_applications_id.Size = new System.Drawing.Size(50, 20);
-            this.textBox_filter_applications_id.TabIndex = 0;
-            this.textBox_filter_applications_id.TextChanged += new System.EventHandler(this.textBox_filter_applications_id_TextChanged);
+            this.panel_list.Controls.Add(this.advancedDataGridView_main);
+            this.panel_list.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel_list.Location = new System.Drawing.Point(0, 40);
+            this.panel_list.Name = "panel_list";
+            this.panel_list.Size = new System.Drawing.Size(334, 472);
+            this.panel_list.TabIndex = 7;
             // 
-            // dataGridView_main
+            // advancedDataGridView_main
             // 
-            this.dataGridView_main.AllowUserToAddRows = false;
-            this.dataGridView_main.AllowUserToDeleteRows = false;
-            this.dataGridView_main.AllowUserToResizeColumns = false;
-            this.dataGridView_main.AllowUserToResizeRows = false;
+            this.advancedDataGridView_main.AllowUserToAddRows = false;
+            this.advancedDataGridView_main.AllowUserToDeleteRows = false;
+            this.advancedDataGridView_main.AllowUserToResizeRows = false;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.dataGridView_main.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            this.dataGridView_main.AutoGenerateColumns = false;
-            this.dataGridView_main.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView_main.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.advancedDataGridView_main.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.advancedDataGridView_main.AutoGenerateColumns = false;
+            this.advancedDataGridView_main.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.advancedDataGridView_main.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.applicationsidDataGridViewTextBoxColumn,
             this.nameDataGridViewTextBoxColumn});
-            this.dataGridView_main.DataSource = this.vApplicationsBindingSource;
-            this.dataGridView_main.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataGridView_main.Location = new System.Drawing.Point(0, 0);
-            this.dataGridView_main.MultiSelect = false;
-            this.dataGridView_main.Name = "dataGridView_main";
-            this.dataGridView_main.ReadOnly = true;
-            this.dataGridView_main.RowHeadersVisible = false;
-            this.dataGridView_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView_main.Size = new System.Drawing.Size(334, 472);
-            this.dataGridView_main.TabIndex = 1;
+            this.advancedDataGridView_main.DataSource = this.vApplicationsBindingSource;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.advancedDataGridView_main.DefaultCellStyle = dataGridViewCellStyle2;
+            this.advancedDataGridView_main.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.advancedDataGridView_main.FilterAndSortEnabled = true;
+            this.advancedDataGridView_main.Location = new System.Drawing.Point(0, 0);
+            this.advancedDataGridView_main.MultiSelect = false;
+            this.advancedDataGridView_main.Name = "advancedDataGridView_main";
+            this.advancedDataGridView_main.ReadOnly = true;
+            this.advancedDataGridView_main.RowHeadersVisible = false;
+            this.advancedDataGridView_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.advancedDataGridView_main.Size = new System.Drawing.Size(334, 472);
+            this.advancedDataGridView_main.TabIndex = 13;
+            this.advancedDataGridView_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_main_SortStringChanged);
+            this.advancedDataGridView_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_main_FilterStringChanged);
             // 
             // applicationsidDataGridViewTextBoxColumn
             // 
-            this.applicationsidDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.applicationsidDataGridViewTextBoxColumn.DataPropertyName = "applications_id";
             this.applicationsidDataGridViewTextBoxColumn.HeaderText = "ID";
+            this.applicationsidDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.applicationsidDataGridViewTextBoxColumn.Name = "applicationsidDataGridViewTextBoxColumn";
             this.applicationsidDataGridViewTextBoxColumn.ReadOnly = true;
+            this.applicationsidDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             this.applicationsidDataGridViewTextBoxColumn.Width = 60;
             // 
             // nameDataGridViewTextBoxColumn
@@ -260,26 +266,13 @@
             this.nameDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.nameDataGridViewTextBoxColumn.DataPropertyName = "name";
             this.nameDataGridViewTextBoxColumn.HeaderText = "Name";
+            this.nameDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.nameDataGridViewTextBoxColumn.Name = "nameDataGridViewTextBoxColumn";
             this.nameDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // vApplicationsBindingSource
-            // 
-            this.vApplicationsBindingSource.DataSource = typeof(AB.Settings.Manager.Objects.View.VApplications);
-            // 
-            // panel_list
-            // 
-            this.panel_list.Controls.Add(this.dataGridView_main);
-            this.panel_list.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel_list.Location = new System.Drawing.Point(0, 40);
-            this.panel_list.Name = "panel_list";
-            this.panel_list.Size = new System.Drawing.Size(334, 472);
-            this.panel_list.TabIndex = 7;
+            this.nameDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             // 
             // panel_filters
             // 
-            this.panel_filters.Controls.Add(this.textBox_filter_name);
-            this.panel_filters.Controls.Add(this.textBox_filter_applications_id);
             this.panel_filters.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel_filters.Location = new System.Drawing.Point(0, 0);
             this.panel_filters.Name = "panel_filters";
@@ -307,11 +300,9 @@
             this.panel_tabHome_data.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.set_applicationsBindingSource)).EndInit();
             this.tabControl_main.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView_main)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.vApplicationsBindingSource)).EndInit();
             this.panel_list.ResumeLayout(false);
-            this.panel_filters.ResumeLayout(false);
-            this.panel_filters.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_main)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -328,15 +319,13 @@
         private System.Windows.Forms.TabPage tabPage_tabHome;
         private System.Windows.Forms.Panel panel_tabHome_data;
         private System.Windows.Forms.TabControl tabControl_main;
-        private System.Windows.Forms.TextBox textBox_filter_name;
-        private System.Windows.Forms.TextBox textBox_filter_applications_id;
-        private System.Windows.Forms.DataGridView dataGridView_main;
         private System.Windows.Forms.Panel panel_list;
         private System.Windows.Forms.Panel panel_filters;
         private System.Windows.Forms.TextBox applications_nameTextBox;
         private System.Windows.Forms.BindingSource set_applicationsBindingSource;
         private System.Windows.Forms.TextBox applications_idTextBox;
         private System.Windows.Forms.BindingSource vApplicationsBindingSource;
+        private Zuby.ADGV.AdvancedDataGridView advancedDataGridView_main;
         private System.Windows.Forms.DataGridViewTextBoxColumn applicationsidDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn nameDataGridViewTextBoxColumn;
     }

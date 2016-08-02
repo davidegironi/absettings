@@ -16,6 +16,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Windows.Forms;
+using Zuby.ADGV;
 
 namespace AB.Settings.Manager
 {
@@ -39,12 +40,9 @@ namespace AB.Settings.Manager
 
         protected override void InitializeTabElements()
         {
-            //set sort on View bindingSource
-            vSettingsBindingSource.Sort = "name";
-            vSettingsvaluesBindingSource.Sort = "value";
-
             //set Readonly OnSetEditingMode for Controls
             DisableReadonlyCheckOnSetEditingModeControlCollection.Add(typeof(DataGridView));
+            DisableReadonlyCheckOnSetEditingModeControlCollection.Add(typeof(AdvancedDataGridView));
 
             //set Main BindingSource
             BindingSourceMain = vSettingsBindingSource;
@@ -132,6 +130,11 @@ namespace AB.Settings.Manager
 
         private void FormSettings_Load(object sender, EventArgs e)
         {
+            //set main sort
+            IsBindingSourceLoading = true;
+            advancedDataGridView_main.SortASC(advancedDataGridView_main.Columns[1]);
+            IsBindingSourceLoading = false;
+
             IsBindingSourceLoading = true;
 
             //load applications combobox
@@ -148,11 +151,17 @@ namespace AB.Settings.Manager
 
             IsBindingSourceLoading = false;
 
-            ReloadView();
+            comboBox_search_applications_id_SelectedIndexChanged(sender, e);
         }
 
         private object GetDataSource_main()
         {
+            //set sub sort
+            IsBindingSourceLoading = true;
+            advancedDataGridView_tabValues_main.CleanFilterAndSort();
+            advancedDataGridView_tabValues_main.SortASC(advancedDataGridView_tabValues_main.Columns[0]);
+            IsBindingSourceLoading = false;
+
             int modules_id = -1;
             if (comboBox_search_modules_id.SelectedIndex != -1)
                 modules_id = Convert.ToInt32(comboBox_search_modules_id.SelectedValue);
@@ -167,6 +176,26 @@ namespace AB.Settings.Manager
                 }).ToList();
 
             return ABDataTableUtils.ToDataTable<VSettings>(vSettings);
+        }
+
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
+        {
+            vSettingsBindingSource.Filter = advancedDataGridView_main.FilterString;
+        }
+
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
+        {
+            vSettingsBindingSource.Sort = advancedDataGridView_main.SortString;
         }
 
         private void comboBox_search_applications_id_SelectedIndexChanged(object sender, EventArgs e)
@@ -198,60 +227,7 @@ namespace AB.Settings.Manager
 
             ReloadView();
         }
-
-
-        #region filters
-
-        private void UnsetFilter()
-        {
-            IsBindingSourceLoading = true;
-            textBox_filter_settings_id.Text = "";
-            textBox_filter_name.Text = "";
-            IsBindingSourceLoading = false;
-            SetFilter();
-        }
-
-        private void SetFilter()
-        {
-            try
-            {
-                string filter_s = string.Empty;
-                if (textBox_filter_settings_id.Text.CompareTo(string.Empty) != 0)
-                {
-                    try
-                    {
-                        int settings_idf = Convert.ToInt32(textBox_filter_settings_id.Text);
-                        if (filter_s.CompareTo(string.Empty) != 0)
-                            filter_s += " AND ";
-                        filter_s +=
-                                "settings_id = " + settings_idf;
-                    }
-                    catch { }
-                }
-                if (textBox_filter_name.Text.CompareTo(string.Empty) != 0)
-                {
-                    if (filter_s.CompareTo(string.Empty) != 0)
-                        filter_s += " AND ";
-                    filter_s +=
-                            "name LIKE '%" + textBox_filter_name.Text + "%'";
-                }
-                vSettingsBindingSource.Filter = filter_s;
-            }
-            catch { }
-        }
-
-        private void textBox_filter_name_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        private void textBox_filter_settings_id_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        #endregion
-
+        
 
         #region tabHome
 
@@ -313,6 +289,26 @@ namespace AB.Settings.Manager
 
 
         #region tabValues
+
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_tabValues_main_FilterStringChanged(object sender, EventArgs e)
+        {
+            vSettingsvaluesBindingSource.Filter = advancedDataGridView_tabValues_main.FilterString;
+        }
+
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_tabValues_main_SortStringChanged(object sender, EventArgs e)
+        {
+            vSettingsvaluesBindingSource.Sort = advancedDataGridView_tabValues_main.SortString;
+        }
 
         private object GetDataSourceList_tabValues()
         {
