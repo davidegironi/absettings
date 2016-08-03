@@ -5,8 +5,8 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
 using AB.UI.GHF;
+using System;
 
 namespace AB.Settings.Manager
 {
@@ -46,7 +46,7 @@ namespace AB.Settings.Manager
         {
             DisplayAbout();
         }
-        
+
         private void applicationsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowForm(this, typeof(FormApplications));

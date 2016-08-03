@@ -11,6 +11,7 @@ using AB.Settings.Model;
 using AB.Settings.Model.Entity;
 using AB.UI.GHF;
 using AB.UsersGroups.Model;
+using AB.Utils.UI.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -178,24 +179,19 @@ namespace AB.Settings.Manager
             return ABDataTableUtils.ToDataTable<VSettings>(vSettings);
         }
 
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
         {
             vSettingsBindingSource.Filter = advancedDataGridView_main.FilterString;
         }
 
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
         {
             vSettingsBindingSource.Sort = advancedDataGridView_main.SortString;
+        }
+
+        private void button_filters_reload_Click(object sender, EventArgs e)
+        {
+            ReloadView();
         }
 
         private void comboBox_search_applications_id_SelectedIndexChanged(object sender, EventArgs e)
@@ -227,7 +223,7 @@ namespace AB.Settings.Manager
 
             ReloadView();
         }
-        
+
 
         #region tabHome
 
@@ -290,21 +286,11 @@ namespace AB.Settings.Manager
 
         #region tabValues
 
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_tabValues_main_FilterStringChanged(object sender, EventArgs e)
         {
             vSettingsvaluesBindingSource.Filter = advancedDataGridView_tabValues_main.FilterString;
         }
 
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_tabValues_main_SortStringChanged(object sender, EventArgs e)
         {
             vSettingsvaluesBindingSource.Sort = advancedDataGridView_tabValues_main.SortString;
@@ -421,6 +407,11 @@ namespace AB.Settings.Manager
                     comboBox_tabValues_users.Enabled = false;
                 }
             }
+        }
+
+        private void comboBox_tabValues_users_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            ComboBoxHelper.AutoCompleteOnKeyPress((ComboBox)sender, e);
         }
 
         #endregion

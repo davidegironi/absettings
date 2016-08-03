@@ -5,8 +5,8 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
 using NDesk.Options;
+using System;
 
 namespace AB.Settings.Importer
 {
@@ -30,7 +30,7 @@ namespace AB.Settings.Importer
                     v => assemblyStaticClass = v },
                 { "m|method=", "static {METHOD} that return the  setting schema",
                     v => loadStaticMethod = v },
-                { "h|help",  "show help", 
+                { "h|help",  "show help",
                     v => showhelp = v != null }
             };
 

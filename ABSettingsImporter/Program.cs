@@ -5,12 +5,12 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Settings.Model;
+using NDesk.Options;
 using System;
 using System.Configuration;
 using System.Data.Entity.Core.EntityClient;
 using System.Data.SqlClient;
-using AB.Settings.Model;
-using NDesk.Options;
 
 namespace AB.Settings.Importer
 {
@@ -42,7 +42,7 @@ namespace AB.Settings.Importer
                     v => syncremote = Boolean.Parse(v) },
                 { "a|adddefaultvalues=", "add default values for all members",
                     v => adddefaultvalues = Boolean.Parse(v) },
-                { "h|help",  "show help", 
+                { "h|help",  "show help",
                     v => showhelp = v != null }
             };
 

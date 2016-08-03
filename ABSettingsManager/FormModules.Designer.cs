@@ -53,6 +53,7 @@
             this.vModulesBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.panel_list = new System.Windows.Forms.Panel();
             this.advancedDataGridView_main = new Zuby.ADGV.AdvancedDataGridView();
+            this.button_filters_reload = new System.Windows.Forms.Button();
             this.modulesidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.nameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             modules_idLabel = new System.Windows.Forms.Label();
@@ -229,12 +230,13 @@
             // 
             // panel_filters
             // 
+            this.panel_filters.Controls.Add(this.button_filters_reload);
             this.panel_filters.Controls.Add(this.label1);
             this.panel_filters.Controls.Add(this.comboBox_search_applications_id);
             this.panel_filters.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel_filters.Location = new System.Drawing.Point(0, 0);
             this.panel_filters.Name = "panel_filters";
-            this.panel_filters.Size = new System.Drawing.Size(334, 58);
+            this.panel_filters.Size = new System.Drawing.Size(334, 83);
             this.panel_filters.TabIndex = 9;
             // 
             // vModulesBindingSource
@@ -245,9 +247,9 @@
             // 
             this.panel_list.Controls.Add(this.advancedDataGridView_main);
             this.panel_list.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel_list.Location = new System.Drawing.Point(0, 58);
+            this.panel_list.Location = new System.Drawing.Point(0, 83);
             this.panel_list.Name = "panel_list";
-            this.panel_list.Size = new System.Drawing.Size(334, 454);
+            this.panel_list.Size = new System.Drawing.Size(334, 429);
             this.panel_list.TabIndex = 8;
             // 
             // advancedDataGridView_main
@@ -279,15 +281,25 @@
             this.advancedDataGridView_main.ReadOnly = true;
             this.advancedDataGridView_main.RowHeadersVisible = false;
             this.advancedDataGridView_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.advancedDataGridView_main.Size = new System.Drawing.Size(334, 454);
+            this.advancedDataGridView_main.Size = new System.Drawing.Size(334, 429);
             this.advancedDataGridView_main.TabIndex = 13;
             this.advancedDataGridView_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_main_SortStringChanged);
             this.advancedDataGridView_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_main_FilterStringChanged);
             // 
+            // button_filters_reload
+            // 
+            this.button_filters_reload.Location = new System.Drawing.Point(9, 55);
+            this.button_filters_reload.Name = "button_filters_reload";
+            this.button_filters_reload.Size = new System.Drawing.Size(75, 23);
+            this.button_filters_reload.TabIndex = 6;
+            this.button_filters_reload.Text = "Reload";
+            this.button_filters_reload.UseVisualStyleBackColor = true;
+            this.button_filters_reload.Click += new System.EventHandler(this.button_filters_reload_Click);
+            // 
             // modulesidDataGridViewTextBoxColumn
             // 
             this.modulesidDataGridViewTextBoxColumn.DataPropertyName = "modules_id";
-            this.modulesidDataGridViewTextBoxColumn.HeaderText = "ID";
+            this.modulesidDataGridViewTextBoxColumn.HeaderText = "Id";
             this.modulesidDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.modulesidDataGridViewTextBoxColumn.Name = "modulesidDataGridViewTextBoxColumn";
             this.modulesidDataGridViewTextBoxColumn.ReadOnly = true;
@@ -354,6 +366,7 @@
         private System.Windows.Forms.TextBox modules_idTextBox;
         private System.Windows.Forms.BindingSource vModulesBindingSource;
         private Zuby.ADGV.AdvancedDataGridView advancedDataGridView_main;
+        private System.Windows.Forms.Button button_filters_reload;
         private System.Windows.Forms.DataGridViewTextBoxColumn modulesidDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn nameDataGridViewTextBoxColumn;
     }

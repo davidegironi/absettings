@@ -1,13 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.IO;
-using System.Linq;
-using System.Text;
-using AB.Settings.Model;
+﻿using AB.Settings.Model;
 using AB.Settings.Model.Entity;
 using AB.UsersGroups.Model;
 using NCrontab;
+using System;
+using System.Configuration;
+using System.IO;
+using System.Linq;
 
 namespace AB.Settings.Service
 {
@@ -21,7 +19,7 @@ namespace AB.Settings.Service
 
         private ABSettingsModel settingsmodel = null;
         private ABUsersGroupsModel usersgroupsmodel = null;
-        
+
         public ServiceWorker()
         {
             //set current working directory and load logger files

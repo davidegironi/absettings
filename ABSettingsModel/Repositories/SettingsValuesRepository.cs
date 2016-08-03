@@ -5,10 +5,9 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System.Collections.Generic;
-using System.Linq;
 using AB.Data.Model;
 using AB.Settings.Model.Entity;
+using System.Linq;
 
 namespace AB.Settings.Model
 {

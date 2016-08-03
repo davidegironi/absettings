@@ -132,6 +132,7 @@
     <Compile Include="FormMain.Designer.cs">
       <DependentUpon>FormMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\ComboBoxHelper.cs" />
     <Compile Include="Objects\View\VSettingsvalues.cs" />
     <Compile Include="Objects\View\VSettings.cs" />
     <Compile Include="Objects\View\VApplications.cs" />

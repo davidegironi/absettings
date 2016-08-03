@@ -5,11 +5,10 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System.Collections.Generic;
-using System.Linq;
-using System.Text.RegularExpressions;
 using AB.Data.Model;
 using AB.Settings.Model.Entity;
+using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace AB.Settings.Model
 {

@@ -5,9 +5,9 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
 using AB.Data.Model;
 using AB.Settings.Model.Entity;
+using System;
 
 namespace AB.Settings.Model
 {
