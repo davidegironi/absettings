@@ -69,6 +69,10 @@ namespace AB.Settings.Importer
             }
             else
             {
+                Console.WriteLine(System.Reflection.Assembly.GetExecutingAssembly().GetName().Name);
+                Console.WriteLine("Running...");
+                Console.WriteLine();
+
                 //build entityframework connection string and save to configuration file
                 SqlConnectionStringBuilder sqlConnectionStringBuilder = new SqlConnectionStringBuilder();
                 sqlConnectionStringBuilder.DataSource = databasehostname;
@@ -110,12 +114,17 @@ namespace AB.Settings.Importer
                 string messages = "";
                 ABSettingsImport.ImportSettings(filename, syncremote, adddefaultvalues, ref messages);
                 Console.Write(messages);
+                if (!String.IsNullOrEmpty(messages))
+                    Console.WriteLine();
 
                 //remove temporaray created connection string
                 configuration.ConnectionStrings.ConnectionStrings.Remove("settingsEntities");
                 configuration.Save(ConfigurationSaveMode.Modified);
 
+                Console.WriteLine("Operation completed.");
+#if DEBUG
                 Console.ReadKey();
+#endif
             }
 
         }
