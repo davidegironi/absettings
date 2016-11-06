@@ -74,8 +74,12 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="ABSettingsImporter.bat" />
-    <None Include="ABSettingsImporter.config.bat" />
+    <None Include="ABSettingsImporter.bat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="ABSettingsImporter.config.bat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="App.config" />
     <Content Include="SettingsImport.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -83,6 +87,9 @@
     <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>if exist "$(ProjectDir)ABSettingsImporter.config.Debug.bat" xcopy "$(ProjectDir)ABSettingsImporter.config.Debug.bat" "$(TargetDir)ABSettingsImporter.config.bat" /v /y</PostBuildEvent>
+  </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
