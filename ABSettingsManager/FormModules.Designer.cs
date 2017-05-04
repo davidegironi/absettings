@@ -47,13 +47,13 @@
             this.modules_nameTextBox = new System.Windows.Forms.TextBox();
             this.set_modulesBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.modules_idTextBox = new System.Windows.Forms.TextBox();
-            this.label1 = new System.Windows.Forms.Label();
+            this.label_search_applications_id = new System.Windows.Forms.Label();
             this.comboBox_search_applications_id = new System.Windows.Forms.ComboBox();
             this.panel_filters = new System.Windows.Forms.Panel();
+            this.button_filters_reload = new System.Windows.Forms.Button();
             this.vModulesBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.panel_list = new System.Windows.Forms.Panel();
             this.advancedDataGridView_main = new Zuby.ADGV.AdvancedDataGridView();
-            this.button_filters_reload = new System.Windows.Forms.Button();
             this.modulesidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.nameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             modules_idLabel = new System.Windows.Forms.Label();
@@ -209,14 +209,14 @@
             this.modules_idTextBox.Size = new System.Drawing.Size(80, 20);
             this.modules_idTextBox.TabIndex = 4;
             // 
-            // label1
+            // label_search_applications_id
             // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(6, 12);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(59, 13);
-            this.label1.TabIndex = 5;
-            this.label1.Text = "Application";
+            this.label_search_applications_id.AutoSize = true;
+            this.label_search_applications_id.Location = new System.Drawing.Point(6, 12);
+            this.label_search_applications_id.Name = "label_search_applications_id";
+            this.label_search_applications_id.Size = new System.Drawing.Size(59, 13);
+            this.label_search_applications_id.TabIndex = 5;
+            this.label_search_applications_id.Text = "Application";
             // 
             // comboBox_search_applications_id
             // 
@@ -231,13 +231,23 @@
             // panel_filters
             // 
             this.panel_filters.Controls.Add(this.button_filters_reload);
-            this.panel_filters.Controls.Add(this.label1);
+            this.panel_filters.Controls.Add(this.label_search_applications_id);
             this.panel_filters.Controls.Add(this.comboBox_search_applications_id);
             this.panel_filters.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel_filters.Location = new System.Drawing.Point(0, 0);
             this.panel_filters.Name = "panel_filters";
             this.panel_filters.Size = new System.Drawing.Size(334, 83);
             this.panel_filters.TabIndex = 9;
+            // 
+            // button_filters_reload
+            // 
+            this.button_filters_reload.Location = new System.Drawing.Point(9, 55);
+            this.button_filters_reload.Name = "button_filters_reload";
+            this.button_filters_reload.Size = new System.Drawing.Size(75, 23);
+            this.button_filters_reload.TabIndex = 6;
+            this.button_filters_reload.Text = "Reload";
+            this.button_filters_reload.UseVisualStyleBackColor = true;
+            this.button_filters_reload.Click += new System.EventHandler(this.button_filters_reload_Click);
             // 
             // vModulesBindingSource
             // 
@@ -285,16 +295,6 @@
             this.advancedDataGridView_main.TabIndex = 13;
             this.advancedDataGridView_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_main_SortStringChanged);
             this.advancedDataGridView_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_main_FilterStringChanged);
-            // 
-            // button_filters_reload
-            // 
-            this.button_filters_reload.Location = new System.Drawing.Point(9, 55);
-            this.button_filters_reload.Name = "button_filters_reload";
-            this.button_filters_reload.Size = new System.Drawing.Size(75, 23);
-            this.button_filters_reload.TabIndex = 6;
-            this.button_filters_reload.Text = "Reload";
-            this.button_filters_reload.UseVisualStyleBackColor = true;
-            this.button_filters_reload.Click += new System.EventHandler(this.button_filters_reload_Click);
             // 
             // modulesidDataGridViewTextBoxColumn
             // 
@@ -357,7 +357,7 @@
         private System.Windows.Forms.TabControl tabControl_main;
         private System.Windows.Forms.TabPage tabPage_tabHome;
         private System.Windows.Forms.Panel panel_tabHome_data;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label_search_applications_id;
         private System.Windows.Forms.ComboBox comboBox_search_applications_id;
         private System.Windows.Forms.Panel panel_filters;
         private System.Windows.Forms.Panel panel_list;

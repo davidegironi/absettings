@@ -51,12 +51,15 @@
             this.vSettingsvaluesBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.panel_list = new System.Windows.Forms.Panel();
             this.advancedDataGridView_main = new Zuby.ADGV.AdvancedDataGridView();
+            this.settingsidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.nameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.vSettingsBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.label1 = new System.Windows.Forms.Label();
+            this.label_search_applications_id = new System.Windows.Forms.Label();
             this.comboBox_search_applications_id = new System.Windows.Forms.ComboBox();
-            this.label2 = new System.Windows.Forms.Label();
+            this.label_search_modules_id = new System.Windows.Forms.Label();
             this.radioButton_tabValues_users = new System.Windows.Forms.RadioButton();
             this.panel_filters = new System.Windows.Forms.Panel();
+            this.button_filters_reload = new System.Windows.Forms.Button();
             this.comboBox_search_modules_id = new System.Windows.Forms.ComboBox();
             this.tabControl_main = new System.Windows.Forms.TabControl();
             this.tabPage_tabHome = new System.Windows.Forms.TabPage();
@@ -84,9 +87,6 @@
             this.panel_tabValues_setvaluesfamily = new System.Windows.Forms.Panel();
             this.comboBox_tabValues_users = new System.Windows.Forms.ComboBox();
             this.settingsvalues_logusernameTextBox = new System.Windows.Forms.TextBox();
-            this.button_filters_reload = new System.Windows.Forms.Button();
-            this.settingsidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.nameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             settings_idLabel = new System.Windows.Forms.Label();
             settings_nameLabel = new System.Windows.Forms.Label();
             settings_descriptionLabel = new System.Windows.Forms.Label();
@@ -319,18 +319,38 @@
             this.advancedDataGridView_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_main_SortStringChanged);
             this.advancedDataGridView_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_main_FilterStringChanged);
             // 
+            // settingsidDataGridViewTextBoxColumn
+            // 
+            this.settingsidDataGridViewTextBoxColumn.DataPropertyName = "settings_id";
+            this.settingsidDataGridViewTextBoxColumn.HeaderText = "Id";
+            this.settingsidDataGridViewTextBoxColumn.MinimumWidth = 22;
+            this.settingsidDataGridViewTextBoxColumn.Name = "settingsidDataGridViewTextBoxColumn";
+            this.settingsidDataGridViewTextBoxColumn.ReadOnly = true;
+            this.settingsidDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
+            this.settingsidDataGridViewTextBoxColumn.Width = 60;
+            // 
+            // nameDataGridViewTextBoxColumn
+            // 
+            this.nameDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.nameDataGridViewTextBoxColumn.DataPropertyName = "name";
+            this.nameDataGridViewTextBoxColumn.HeaderText = "Name";
+            this.nameDataGridViewTextBoxColumn.MinimumWidth = 22;
+            this.nameDataGridViewTextBoxColumn.Name = "nameDataGridViewTextBoxColumn";
+            this.nameDataGridViewTextBoxColumn.ReadOnly = true;
+            this.nameDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
+            // 
             // vSettingsBindingSource
             // 
             this.vSettingsBindingSource.DataSource = typeof(AB.Settings.Manager.Objects.View.VSettings);
             // 
-            // label1
+            // label_search_applications_id
             // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(6, 12);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(59, 13);
-            this.label1.TabIndex = 7;
-            this.label1.Text = "Application";
+            this.label_search_applications_id.AutoSize = true;
+            this.label_search_applications_id.Location = new System.Drawing.Point(6, 12);
+            this.label_search_applications_id.Name = "label_search_applications_id";
+            this.label_search_applications_id.Size = new System.Drawing.Size(59, 13);
+            this.label_search_applications_id.TabIndex = 7;
+            this.label_search_applications_id.Text = "Application";
             // 
             // comboBox_search_applications_id
             // 
@@ -342,14 +362,14 @@
             this.comboBox_search_applications_id.TabIndex = 6;
             this.comboBox_search_applications_id.SelectedIndexChanged += new System.EventHandler(this.comboBox_search_applications_id_SelectedIndexChanged);
             // 
-            // label2
+            // label_search_modules_id
             // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(162, 12);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(42, 13);
-            this.label2.TabIndex = 9;
-            this.label2.Text = "Module";
+            this.label_search_modules_id.AutoSize = true;
+            this.label_search_modules_id.Location = new System.Drawing.Point(162, 12);
+            this.label_search_modules_id.Name = "label_search_modules_id";
+            this.label_search_modules_id.Size = new System.Drawing.Size(42, 13);
+            this.label_search_modules_id.TabIndex = 9;
+            this.label_search_modules_id.Text = "Module";
             // 
             // radioButton_tabValues_users
             // 
@@ -366,15 +386,25 @@
             // panel_filters
             // 
             this.panel_filters.Controls.Add(this.button_filters_reload);
-            this.panel_filters.Controls.Add(this.label1);
+            this.panel_filters.Controls.Add(this.label_search_applications_id);
             this.panel_filters.Controls.Add(this.comboBox_search_applications_id);
             this.panel_filters.Controls.Add(this.comboBox_search_modules_id);
-            this.panel_filters.Controls.Add(this.label2);
+            this.panel_filters.Controls.Add(this.label_search_modules_id);
             this.panel_filters.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel_filters.Location = new System.Drawing.Point(0, 0);
             this.panel_filters.Name = "panel_filters";
             this.panel_filters.Size = new System.Drawing.Size(334, 83);
             this.panel_filters.TabIndex = 15;
+            // 
+            // button_filters_reload
+            // 
+            this.button_filters_reload.Location = new System.Drawing.Point(9, 55);
+            this.button_filters_reload.Name = "button_filters_reload";
+            this.button_filters_reload.Size = new System.Drawing.Size(75, 23);
+            this.button_filters_reload.TabIndex = 10;
+            this.button_filters_reload.Text = "Reload";
+            this.button_filters_reload.UseVisualStyleBackColor = true;
+            this.button_filters_reload.Click += new System.EventHandler(this.button_filters_reload_Click);
             // 
             // comboBox_search_modules_id
             // 
@@ -638,36 +668,6 @@
             this.settingsvalues_logusernameTextBox.Size = new System.Drawing.Size(359, 20);
             this.settingsvalues_logusernameTextBox.TabIndex = 23;
             // 
-            // button_filters_reload
-            // 
-            this.button_filters_reload.Location = new System.Drawing.Point(9, 55);
-            this.button_filters_reload.Name = "button_filters_reload";
-            this.button_filters_reload.Size = new System.Drawing.Size(75, 23);
-            this.button_filters_reload.TabIndex = 10;
-            this.button_filters_reload.Text = "Reload";
-            this.button_filters_reload.UseVisualStyleBackColor = true;
-            this.button_filters_reload.Click += new System.EventHandler(this.button_filters_reload_Click);
-            // 
-            // settingsidDataGridViewTextBoxColumn
-            // 
-            this.settingsidDataGridViewTextBoxColumn.DataPropertyName = "settings_id";
-            this.settingsidDataGridViewTextBoxColumn.HeaderText = "Id";
-            this.settingsidDataGridViewTextBoxColumn.MinimumWidth = 22;
-            this.settingsidDataGridViewTextBoxColumn.Name = "settingsidDataGridViewTextBoxColumn";
-            this.settingsidDataGridViewTextBoxColumn.ReadOnly = true;
-            this.settingsidDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
-            this.settingsidDataGridViewTextBoxColumn.Width = 60;
-            // 
-            // nameDataGridViewTextBoxColumn
-            // 
-            this.nameDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.nameDataGridViewTextBoxColumn.DataPropertyName = "name";
-            this.nameDataGridViewTextBoxColumn.HeaderText = "Name";
-            this.nameDataGridViewTextBoxColumn.MinimumWidth = 22;
-            this.nameDataGridViewTextBoxColumn.Name = "nameDataGridViewTextBoxColumn";
-            this.nameDataGridViewTextBoxColumn.ReadOnly = true;
-            this.nameDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
-            // 
             // FormSettings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -718,9 +718,9 @@
         private System.Windows.Forms.Button button_tabValues_delete;
         private System.Windows.Forms.Panel panel_tabValues_list;
         private System.Windows.Forms.Panel panel_list;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label_search_applications_id;
         private System.Windows.Forms.ComboBox comboBox_search_applications_id;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label_search_modules_id;
         private System.Windows.Forms.RadioButton radioButton_tabValues_users;
         private System.Windows.Forms.Panel panel_filters;
         private System.Windows.Forms.ComboBox comboBox_search_modules_id;
