@@ -9,8 +9,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsModel", "ABSettin
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsModel.Test", "ABSettingsModel.Test\ABSettingsModel.Test.csproj", "{726282DD-A459-48B8-97E4-DD50C0B453D5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsModel.TestConsole", "ABSettingsModel.TestConsole\ABSettingsModel.TestConsole.csproj", "{BC2F316A-3219-43C5-9765-305AEC3C613F}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsImportBuilder.Sample", "ABSettingsImportBuilder.Sample\ABSettingsImportBuilder.Sample.csproj", "{CF362E4B-7947-438C-A8B5-0B48D3B84839}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABSettingsImporter", "ABSettingsImporter\ABSettingsImporter.csproj", "{7B79B6CB-E5A1-48DF-8BD6-48BFA0968747}"
@@ -37,10 +35,6 @@ Global
 		{726282DD-A459-48B8-97E4-DD50C0B453D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{726282DD-A459-48B8-97E4-DD50C0B453D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{726282DD-A459-48B8-97E4-DD50C0B453D5}.Release|Any CPU.Build.0 = Release|Any CPU
-		{BC2F316A-3219-43C5-9765-305AEC3C613F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{BC2F316A-3219-43C5-9765-305AEC3C613F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{BC2F316A-3219-43C5-9765-305AEC3C613F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{BC2F316A-3219-43C5-9765-305AEC3C613F}.Release|Any CPU.Build.0 = Release|Any CPU
 		{CF362E4B-7947-438C-A8B5-0B48D3B84839}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{CF362E4B-7947-438C-A8B5-0B48D3B84839}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CF362E4B-7947-438C-A8B5-0B48D3B84839}.Release|Any CPU.ActiveCfg = Release|Any CPU

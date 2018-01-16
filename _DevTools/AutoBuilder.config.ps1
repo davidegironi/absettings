@@ -6,7 +6,7 @@ $solutionName = "ABSettings"
 $versionMajor = "1"
 $versionMinor = "1"
 $versionBuild = GetVersionBuild
-$versionRevision = "5"
+$versionRevision = "6"
 #build version number
 $assemblyVersion = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
 $fileVersion = $assemblyVersion
@@ -41,9 +41,6 @@ $builds = @(
 		ReleaseBinExcludeProjects = @(
 			@{
 				Name = "ABSettingsModel.Test";
-			},
-			@{
-				Name = "ABSettingsModel.TestConsole";
 			},
 			@{
 				Name = "ABSettingsImportBuilder.Sample";
