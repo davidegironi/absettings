@@ -20,6 +20,7 @@ namespace AB.Settings.Importer
             string assemblyFilename = "";
             string assemblyStaticClass = "";
             string loadStaticMethod = "";
+            string configFilename = "";
 
             var p = new OptionSet() {
                 { "o|output=", "the XML {FILENAME} to use as output",
@@ -28,8 +29,10 @@ namespace AB.Settings.Importer
                     v => assemblyFilename = v },
                 { "c|class=", "static {CLASS} that contains the {METHOD} to be invoked",
                     v => assemblyStaticClass = v },
-                { "m|method=", "static {METHOD} that return the  setting schema",
+                { "m|method=", "static {METHOD} that return the setting schema",
                     v => loadStaticMethod = v },
+                { "g|config=", "{CONFIG} file to load redirected assemblies",
+                    v => configFilename = v },
                 { "h|help",  "show help",
                     v => showhelp = v != null }
             };
@@ -62,7 +65,7 @@ namespace AB.Settings.Importer
                 Console.WriteLine();
 
                 string messages = "";
-                ABSettingsImportBuild.LoadAndOutputSettings(assemblyFilename, assemblyStaticClass, loadStaticMethod, outputFilename, ref messages);
+                ABSettingsImportBuild.LoadAndOutputSettings(assemblyFilename, assemblyStaticClass, loadStaticMethod, outputFilename, configFilename, ref messages);
                 Console.Write(messages);
                 if (!String.IsNullOrEmpty(messages))
                     Console.WriteLine();
