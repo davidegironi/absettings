@@ -249,8 +249,6 @@
             this.advancedDataGridView_tabValues_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.advancedDataGridView_tabValues_main.Size = new System.Drawing.Size(392, 120);
             this.advancedDataGridView_tabValues_main.TabIndex = 13;
-            this.advancedDataGridView_tabValues_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_tabValues_main_SortStringChanged);
-            this.advancedDataGridView_tabValues_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_tabValues_main_FilterStringChanged);
             // 
             // userDataGridViewTextBoxColumn
             // 
@@ -316,8 +314,6 @@
             this.advancedDataGridView_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.advancedDataGridView_main.Size = new System.Drawing.Size(334, 429);
             this.advancedDataGridView_main.TabIndex = 13;
-            this.advancedDataGridView_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_main_SortStringChanged);
-            this.advancedDataGridView_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_main_FilterStringChanged);
             // 
             // settingsidDataGridViewTextBoxColumn
             // 

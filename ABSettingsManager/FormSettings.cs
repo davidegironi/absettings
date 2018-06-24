@@ -179,16 +179,6 @@ namespace AB.Settings.Manager
             return ABDataTableUtils.ToDataTable<VSettings>(vSettings);
         }
 
-        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vSettingsBindingSource.Filter = advancedDataGridView_main.FilterString;
-        }
-
-        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vSettingsBindingSource.Sort = advancedDataGridView_main.SortString;
-        }
-
         private void button_filters_reload_Click(object sender, EventArgs e)
         {
             ReloadView();
@@ -285,16 +275,6 @@ namespace AB.Settings.Manager
 
 
         #region tabValues
-
-        private void advancedDataGridView_tabValues_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vSettingsvaluesBindingSource.Filter = advancedDataGridView_tabValues_main.FilterString;
-        }
-
-        private void advancedDataGridView_tabValues_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vSettingsvaluesBindingSource.Sort = advancedDataGridView_tabValues_main.SortString;
-        }
 
         private object GetDataSourceList_tabValues()
         {
