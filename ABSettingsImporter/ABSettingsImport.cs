@@ -7,11 +7,15 @@
 
 using AB.Settings.Importer.Objects;
 using AB.Settings.Model;
-using AB.Settings.Model.Entity;
 using System;
 using System.IO;
 using System.Linq;
 using System.Xml.Serialization;
+#if NETFRAMEWORK
+using AB.Settings.Model.Entity;
+#else
+using AB.Settings.Model.Entity.Models;
+#endif
 
 namespace AB.Settings.Importer
 {

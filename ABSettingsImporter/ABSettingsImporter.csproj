@@ -1,98 +1,47 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{7B79B6CB-E5A1-48DF-8BD6-48BFA0968747}</ProjectGuid>
-    <OutputType>Exe</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <TargetFrameworks>net472;netcoreapp3.1;net8.0-windows</TargetFrameworks>
     <RootNamespace>AB.Settings.Importer</RootNamespace>
-    <AssemblyName>ABSettingsImporter</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <TargetFrameworkProfile />
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
+    <OutputType>Exe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
+    <Version>1.3.32326.1</Version>
+    <AssemblyVersion>1.3.32326.1</AssemblyVersion>
+    <FileVersion>1.3.32326.1</FileVersion>
+    <Title>Settings Importer</Title>
+    <Product>Settings Importer</Product>
+    <Authors>Davide Gironi</Authors>
+    <Company>AvioBrain</Company>
+    <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
+    <PostBuildEvent>
+      if exist "$(ProjectDir)ABSettingsImporter.config.Debug.bat" xcopy "$(ProjectDir)ABSettingsImporter.config.Debug.bat" "$(TargetDir)ABSettingsImporter.config.bat" /v /y
+    </PostBuildEvent>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="ABDataModel">
-      <HintPath>..\packages\Ext\ABDataModel\ABDataModel.dll</HintPath>
-    </Reference>
-    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.0.2\lib\net45\EntityFramework.dll</HintPath>
-    </Reference>
-    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.0.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.configuration" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ABSettingsImport.cs" />
-    <Compile Include="Libs\NDesk.Options\Options.cs" />
-    <Compile Include="Objects\SettingsImportXMLSettings.cs" />
-    <Compile Include="Objects\SettingsImportXMLModules.cs" />
-    <Compile Include="Objects\SettingsImportXMLApplications.cs" />
-    <Compile Include="Objects\SettingsImportXML.cs" />
-    <Compile Include="Program.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-  </ItemGroup>
-  <ItemGroup />
-  <ItemGroup>
-    <ProjectReference Include="..\ABSettingsModel\ABSettingsModel.csproj">
-      <Project>{ddb209a0-0796-4e61-86e6-03d701bf407b}</Project>
-      <Name>ABSettingsModel</Name>
-    </ProjectReference>
+    <PackageReference Include="GetOpts.NET" Version="1.3.0" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="ABSettingsImporter.bat">
+    <ProjectReference Include="..\ABSettingsModel\ABSettingsModel.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="ABSettingsImporter.bat">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="ABSettingsImporter.config.bat">
+    <None Update="ABSettingsImporter.config.bat">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="App.config" />
-    <Content Include="SettingsImport.xml">
+    <None Update="SettingsImport.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <None Include="packages.config" />
+    </None>
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <PropertyGroup>
-    <PostBuildEvent>if exist "$(ProjectDir)ABSettingsImporter.config.Debug.bat" xcopy "$(ProjectDir)ABSettingsImporter.config.Debug.bat" "$(TargetDir)ABSettingsImporter.config.bat" /v /y</PostBuildEvent>
-  </PropertyGroup>
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

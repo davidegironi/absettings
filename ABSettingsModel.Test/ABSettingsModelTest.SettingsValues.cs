@@ -1,7 +1,8 @@
-﻿using System;
-using System.Configuration;
-using System.Linq;
+﻿#if NETFRAMEWORK
 using AB.Settings.Model.Entity;
+#else
+using AB.Settings.Model.Entity.Models;
+#endif
 using NUnit.Framework;
 
 namespace AB.Settings.Model.Test
@@ -32,11 +33,11 @@ namespace AB.Settings.Model.Test
             set_settingsvalues settingsvalues = new set_settingsvalues();
             settingsvalues.settings_id = settings.settings_id;
 
-            Assert.IsTrue(settingsmodel.SettingsValues.CanAdd(settingsvalues));
+            Assert.That(settingsmodel.SettingsValues.CanAdd(settingsvalues), Is.EqualTo(true));
 
             settingsmodel.SettingsValues.Add(settingsvalues);
 
-            Assert.IsFalse(settingsmodel.SettingsValues.CanAdd(settingsvalues));
+            Assert.That(settingsmodel.SettingsValues.CanAdd(settingsvalues), Is.EqualTo(false));
 
             settingsmodel.SettingsValues.Remove(settingsvalues);
 
@@ -69,10 +70,10 @@ namespace AB.Settings.Model.Test
             settingsvalues.settings_id = settings.settings_id;
             settingsmodel.SettingsValues.Add(settingsvalues);
 
-            Assert.IsFalse(settingsmodel.SettingsValues.CanUpdate(settingsvalues));
+            Assert.That(settingsmodel.SettingsValues.CanUpdate(settingsvalues), Is.EqualTo(false));
 
             settingsmodel.SettingsValues.Remove(settingsvalues);
-            
+
             settingsmodel.Settings.Remove(settings);
             settingsmodel.Modules.Remove(modules);
             settingsmodel.Applications.Remove(applications);

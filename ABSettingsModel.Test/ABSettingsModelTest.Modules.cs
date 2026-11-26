@@ -1,4 +1,8 @@
-﻿using AB.Settings.Model.Entity;
+﻿#if NETFRAMEWORK
+using AB.Settings.Model.Entity;
+#else
+using AB.Settings.Model.Entity.Models;
+#endif
 using NUnit.Framework;
 
 namespace AB.Settings.Model.Test
@@ -20,7 +24,7 @@ namespace AB.Settings.Model.Test
             modules.applications_id = applications.applications_id;
             modules.modules_name = modules_name;
 
-            Assert.IsTrue(settingsmodel.Modules.CanAdd(modules));
+            Assert.That(settingsmodel.Modules.CanAdd(modules), Is.EqualTo(true));
 
             settingsmodel.Applications.Remove(applications);
         }
@@ -31,7 +35,7 @@ namespace AB.Settings.Model.Test
             string modules_name = GetRandomString(8);
 
             set_modules modules = new set_modules();
-            Assert.IsFalse(settingsmodel.Modules.CanAdd(modules));
+            Assert.That(settingsmodel.Modules.CanAdd(modules), Is.EqualTo(false));
         }
 
         [Test]
@@ -46,7 +50,7 @@ namespace AB.Settings.Model.Test
             set_modules modules = new set_modules();
             modules.applications_id = applications.applications_id;
             modules.modules_name = "test<";
-            Assert.IsFalse(settingsmodel.Modules.CanAdd(modules));
+            Assert.That(settingsmodel.Modules.CanAdd(modules), Is.EqualTo(false));
 
             settingsmodel.Applications.Remove(applications);
         }
@@ -67,7 +71,7 @@ namespace AB.Settings.Model.Test
 
             settingsmodel.Modules.Add(modules);
 
-            Assert.IsFalse(settingsmodel.Modules.CanAdd(modules));
+            Assert.That(settingsmodel.Modules.CanAdd(modules), Is.EqualTo(false));
 
             settingsmodel.Modules.Remove(modules);
             settingsmodel.Applications.Remove(applications);
@@ -96,7 +100,7 @@ namespace AB.Settings.Model.Test
             settingsmodel.Modules.Add(modules2);
 
             modules2.modules_name = modules_name;
-            Assert.IsFalse(settingsmodel.Modules.CanUpdate(modules2));
+            Assert.That(settingsmodel.Modules.CanUpdate(modules2), Is.EqualTo(false));
             modules2 = settingsmodel.Modules.FirstOrDefault(r => r.modules_name == modules_name2);
 
             settingsmodel.Modules.Remove(modules);
@@ -126,11 +130,11 @@ namespace AB.Settings.Model.Test
 
             settingsmodel.Settings.Add(settings);
 
-            Assert.IsFalse(settingsmodel.Modules.CanRemove(modules));
+            Assert.That(settingsmodel.Modules.CanRemove(modules), Is.EqualTo(false));
 
             settingsmodel.Settings.Remove(settings);
 
-            Assert.IsTrue(settingsmodel.Modules.CanRemove(modules));
+            Assert.That(settingsmodel.Modules.CanRemove(modules), Is.EqualTo(true));
 
             modules = settingsmodel.Modules.Find(modules.modules_id);
             settingsmodel.Modules.Remove(modules);

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using AB.Settings;
 
 namespace AB.Settings.Importer.Test
 {

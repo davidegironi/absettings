@@ -1,4 +1,9 @@
-﻿namespace AB.Settings.Manager
+﻿#if NETFRAMEWORK
+using AB.Settings.Model.Entity;
+#else
+using AB.Settings.Model.Entity.Models;
+# endif
+namespace AB.Settings.Manager
 {
     partial class FormApplications
     {
@@ -184,7 +189,7 @@
             // 
             // set_applicationsBindingSource
             // 
-            this.set_applicationsBindingSource.DataSource = typeof(AB.Settings.Model.Entity.set_applications);
+            this.set_applicationsBindingSource.DataSource = typeof(set_applications);
             // 
             // applications_idTextBox
             // 

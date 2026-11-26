@@ -6,9 +6,13 @@
 #endregion
 
 using AB.Data.Model;
-using AB.Settings.Model.Entity;
 using System.Linq;
 using System.Text.RegularExpressions;
+#if NETFRAMEWORK
+using AB.Settings.Model.Entity;
+#else
+using AB.Settings.Model.Entity.Models;
+#endif
 
 namespace AB.Settings.Model
 {

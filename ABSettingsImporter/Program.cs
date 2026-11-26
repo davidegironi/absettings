@@ -6,7 +6,7 @@
 #endregion
 
 using AB.Settings.Model;
-using NDesk.Options;
+using GetOpts.NET;
 using System;
 using System.Configuration;
 using System.Data.Entity.Core.EntityClient;
@@ -74,40 +74,27 @@ namespace AB.Settings.Importer
                 Console.WriteLine();
 
                 //build entityframework connection string and save to configuration file
-                SqlConnectionStringBuilder sqlConnectionStringBuilder = new SqlConnectionStringBuilder();
-                sqlConnectionStringBuilder.DataSource = databasehostname;
-                sqlConnectionStringBuilder.InitialCatalog = databasename;
-                sqlConnectionStringBuilder.MultipleActiveResultSets = true;
-                sqlConnectionStringBuilder.PersistSecurityInfo = true;
-                sqlConnectionStringBuilder.ApplicationName = "EntityFramework";
-                if (databaseusername != "" && databasepassword != "")
-                {
-                    sqlConnectionStringBuilder.Password = databasepassword;
-                    sqlConnectionStringBuilder.UserID = databaseusername;
-                }
+                string sqlConnectionString = BuildSqlConnectionString(databasehostname, databasename, databaseusername, databasepassword);
                 EntityConnectionStringBuilder entityConnectionStringBuilder = new EntityConnectionStringBuilder();
                 entityConnectionStringBuilder.Provider = "System.Data.SqlClient";
-                entityConnectionStringBuilder.ProviderConnectionString = sqlConnectionStringBuilder.ToString();
-                entityConnectionStringBuilder.Metadata = @"res://*/Entity.Model_settings.csdl|res://*/Entity.Model_settings.ssdl|res://*/Entity.Model_settings.msl";
-                ConnectionStringSettings connectionStringSettings = new ConnectionStringSettings
+                entityConnectionStringBuilder.ProviderConnectionString = sqlConnectionString;
+                entityConnectionStringBuilder.Metadata = @"res://*/Entity.Framework.Model_settings.csdl|res://*/Entity.Framework.Model_settings.ssdl|res://*/Entity.Framework.Model_settings.msl";
+                ConnectionStringSettings settingsConnectionString = new ConnectionStringSettings
                 {
-                    Name = "settingsEntities",
+                    Name = "settingsContext",
                     ConnectionString = entityConnectionStringBuilder.ToString(),
                     ProviderName = "System.Data.EntityClient"
                 };
                 Configuration configuration = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
-                ConnectionStringSettings connectionString = configuration.ConnectionStrings.ConnectionStrings["settingsEntities"];
-                if (connectionString == null)
-                    configuration.ConnectionStrings.ConnectionStrings.Add(connectionStringSettings);
-                else
-                {
-                    configuration.ConnectionStrings.ConnectionStrings.Remove("settingsEntities");
-                    configuration.ConnectionStrings.ConnectionStrings.Add(connectionStringSettings);
-                }
+                string originalSettingsConnectionString = configuration.AppSettings.Settings["settingsConnectionString"]?.Value;
+                SetAppSetting(configuration, "settingsConnectionString", sqlConnectionString);
+                if (configuration.ConnectionStrings.ConnectionStrings[settingsConnectionString.Name] != null)
+                    configuration.ConnectionStrings.ConnectionStrings.Remove(settingsConnectionString.Name);
+                configuration.ConnectionStrings.ConnectionStrings.Add(settingsConnectionString);
                 configuration.Save(ConfigurationSaveMode.Modified);
                 ConfigurationManager.RefreshSection("connectionStrings");
+                ConfigurationManager.RefreshSection("appSettings");
 
-                //ConfigurationManager.ConnectionStrings.Add(new ConnectionStringSettings("settingsEntities", entityBuilder.ToString()));
                 ABSettingsModel settingsmodel = new ABSettingsModel(true);
                 settingsmodel.Applications.List();
 
@@ -118,15 +105,56 @@ namespace AB.Settings.Importer
                     Console.WriteLine();
 
                 //remove temporaray created connection string
-                configuration.ConnectionStrings.ConnectionStrings.Remove("settingsEntities");
+                configuration.ConnectionStrings.ConnectionStrings.Remove("settingsContext");
+                SetAppSetting(configuration, "settingsConnectionString", originalSettingsConnectionString);
                 configuration.Save(ConfigurationSaveMode.Modified);
+                ConfigurationManager.RefreshSection("appSettings");
 
                 Console.WriteLine("Operation completed.");
 #if DEBUG
                 Console.ReadKey();
 #endif
             }
+        }
 
+        /// <summary>
+        /// Build a SQL connection string from parameters
+        /// </summary>
+        /// <param name="databasehostname"></param>
+        /// <param name="databasename"></param>
+        /// <param name="databaseusername"></param>
+        /// <param name="databasepassword"></param>
+        /// <returns></returns>
+        private static string BuildSqlConnectionString(string databasehostname, string databasename, string databaseusername, string databasepassword)
+        {
+            SqlConnectionStringBuilder sqlConnectionStringBuilder = new SqlConnectionStringBuilder();
+            sqlConnectionStringBuilder.DataSource = databasehostname;
+            sqlConnectionStringBuilder.InitialCatalog = databasename;
+            sqlConnectionStringBuilder.MultipleActiveResultSets = true;
+            sqlConnectionStringBuilder.PersistSecurityInfo = true;
+            sqlConnectionStringBuilder.ApplicationName = "EntityFramework";
+            if (databaseusername != "" && databasepassword != "")
+            {
+                sqlConnectionStringBuilder.Password = databasepassword;
+                sqlConnectionStringBuilder.UserID = databaseusername;
+            }
+            return sqlConnectionStringBuilder.ToString();
+        }
+
+        /// <summary>
+        /// Set an appsetting in the configuration file
+        /// </summary>
+        /// <param name="configuration"></param>
+        /// <param name="key"></param>
+        /// <param name="value"></param>
+        private static void SetAppSetting(Configuration configuration, string key, string value)
+        {
+            if (value == null)
+                configuration.AppSettings.Settings.Remove(key);
+            else if (configuration.AppSettings.Settings[key] == null)
+                configuration.AppSettings.Settings.Add(key, value);
+            else
+                configuration.AppSettings.Settings[key].Value = value;
         }
 
     }

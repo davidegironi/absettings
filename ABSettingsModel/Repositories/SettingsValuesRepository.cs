@@ -6,8 +6,12 @@
 #endregion
 
 using AB.Data.Model;
-using AB.Settings.Model.Entity;
 using System.Linq;
+#if NETFRAMEWORK
+using AB.Settings.Model.Entity;
+#else
+using AB.Settings.Model.Entity.Models;
+#endif
 
 namespace AB.Settings.Model
 {

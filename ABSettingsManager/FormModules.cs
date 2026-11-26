@@ -8,7 +8,11 @@
 using AB.Data.Model.Helpers;
 using AB.Settings.Manager.Objects.View;
 using AB.Settings.Model;
+#if NETFRAMEWORK
 using AB.Settings.Model.Entity;
+#else
+using AB.Settings.Model.Entity.Models;
+#endif
 using AB.UI.GHF;
 using System;
 using System.Collections.Generic;

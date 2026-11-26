@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "ABSettingsImportBuilder": {
+      "commandName": "Project",
+      "commandLineArgs": "-o=\"SettingsImport.xml\" -f=\"..\\..\\..\\..\\ABSettingsImportBuilder.Sample\\bin\\Debug\\net472\\ABSettingsImportBuilder.Sample.exe\" -c=\"AB.Settings.Importer.Test.Program\"  -m=\"GetSettingsSchema\"\r\n"
+    }
+  }
+}

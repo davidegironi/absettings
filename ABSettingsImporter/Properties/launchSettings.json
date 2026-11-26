@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "ABSettingsImporter": {
+      "commandName": "Project",
+      "commandLineArgs": "-i=\"192.168.1.59\" -d=\"abs_set\" -u=\"admin\" -p=\"123456\" -s=\"true\" -a=\"true\" -f=\"SettingsImport.xml\""
+    }
+  }
+}

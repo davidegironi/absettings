@@ -6,8 +6,12 @@
 #endregion
 
 using AB.Data.Model;
-using AB.Settings.Model.Entity;
 using System;
+#if NETFRAMEWORK
+using AB.Settings.Model.Entity;
+#else
+using AB.Settings.Model.Entity.Context;
+#endif
 
 namespace AB.Settings.Model
 {
@@ -24,7 +28,7 @@ namespace AB.Settings.Model
         /// </summary>
         public ABSettingsModel(bool loadExtCalls)
         {
-            Type contextType = typeof(settingsEntities);
+            Type contextType = typeof(settingsContext);
             object[] contextParameters = null;
 
             Initialize(loadExtCalls, contextType, contextParameters);

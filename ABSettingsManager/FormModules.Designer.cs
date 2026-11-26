@@ -1,4 +1,10 @@
-﻿namespace AB.Settings.Manager
+﻿#if NETFRAMEWORK
+using AB.Settings.Model.Entity;
+#else
+using AB.Settings.Model.Entity.Models;
+# endif
+
+namespace AB.Settings.Manager
 {
     partial class FormModules
     {
@@ -197,7 +203,7 @@
             // 
             // set_modulesBindingSource
             // 
-            this.set_modulesBindingSource.DataSource = typeof(AB.Settings.Model.Entity.set_modules);
+            this.set_modulesBindingSource.DataSource = typeof(set_modules);
             // 
             // modules_idTextBox
             // 

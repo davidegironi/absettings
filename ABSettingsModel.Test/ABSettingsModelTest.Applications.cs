@@ -1,4 +1,8 @@
-﻿using AB.Settings.Model.Entity;
+﻿#if NETFRAMEWORK
+using AB.Settings.Model.Entity;
+#else
+using AB.Settings.Model.Entity.Models;
+#endif
 using NUnit.Framework;
 
 namespace AB.Settings.Model.Test
@@ -14,14 +18,14 @@ namespace AB.Settings.Model.Test
             set_applications applications = new set_applications();
             applications.applications_name = applications_name;
 
-            Assert.IsTrue(settingsmodel.Applications.CanAdd(applications));
+            Assert.That(settingsmodel.Applications.CanAdd(applications), Is.EqualTo(true));
         }
 
         [Test]
         public void Applications_CanAdd2()
         {
             set_applications applications = new set_applications();
-            Assert.IsFalse(settingsmodel.Applications.CanAdd(applications));
+            Assert.That(settingsmodel.Applications.CanAdd(applications), Is.EqualTo(false));
         }
 
         [Test]
@@ -30,7 +34,7 @@ namespace AB.Settings.Model.Test
             //invalid name
             set_applications applications = new set_applications();
             applications.applications_name = "test<";
-            Assert.IsFalse(settingsmodel.Applications.CanAdd(applications));
+            Assert.That(settingsmodel.Applications.CanAdd(applications), Is.EqualTo(false));
         }
 
         [Test]
@@ -43,7 +47,7 @@ namespace AB.Settings.Model.Test
 
             settingsmodel.Applications.Add(applications);
 
-            Assert.IsFalse(settingsmodel.Applications.CanAdd(applications));
+            Assert.That(settingsmodel.Applications.CanAdd(applications), Is.EqualTo(false));
 
             settingsmodel.Applications.Remove(applications);
         }
@@ -64,7 +68,7 @@ namespace AB.Settings.Model.Test
             settingsmodel.Applications.Add(applications2);
 
             applications2.applications_name = applications_name;
-            Assert.IsFalse(settingsmodel.Applications.CanUpdate(applications2));
+            Assert.That(settingsmodel.Applications.CanUpdate(applications2), Is.EqualTo(false));
 
             settingsmodel.Applications.Remove(settingsmodel.Applications.Find(applications.applications_id));
             settingsmodel.Applications.Remove(settingsmodel.Applications.FirstOrDefault(r => r.applications_name == applications_name2));
@@ -86,11 +90,11 @@ namespace AB.Settings.Model.Test
 
             settingsmodel.Modules.Add(modules);
 
-            Assert.IsFalse(settingsmodel.Applications.CanRemove(applications));
+            Assert.That(settingsmodel.Applications.CanRemove(applications), Is.EqualTo(false));
 
             settingsmodel.Modules.Remove(modules);
 
-            Assert.IsTrue(settingsmodel.Applications.CanRemove(applications));
+            Assert.That(settingsmodel.Applications.CanRemove(applications), Is.EqualTo(true));
 
             applications = settingsmodel.Applications.Find(applications.applications_id);
             settingsmodel.Applications.Remove(applications);

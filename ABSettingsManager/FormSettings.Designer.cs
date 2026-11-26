@@ -1,4 +1,10 @@
-﻿namespace AB.Settings.Manager
+﻿#if NETFRAMEWORK
+using AB.Settings.Model.Entity;
+#else
+using AB.Settings.Model.Entity.Models;
+# endif
+
+namespace AB.Settings.Manager
 {
     partial class FormSettings
     {
@@ -488,7 +494,7 @@
             // 
             // set_settingsBindingSource
             // 
-            this.set_settingsBindingSource.DataSource = typeof(AB.Settings.Model.Entity.set_settings);
+            this.set_settingsBindingSource.DataSource = typeof(set_settings);
             // 
             // settings_idTextBox
             // 
@@ -613,7 +619,7 @@
             // 
             // set_settingsvaluesBindingSource
             // 
-            this.set_settingsvaluesBindingSource.DataSource = typeof(AB.Settings.Model.Entity.set_settingsvalues);
+            this.set_settingsvaluesBindingSource.DataSource = typeof(set_settingsvalues);
             // 
             // settingsvalues_notesTextBox
             // 
