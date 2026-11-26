@@ -48,7 +48,7 @@
   <ItemGroup>
     <PackageReference Include="AvioBrain.Service" Version="1.2.32305.1" />
     <PackageReference Include="AvioBrain.UsersGroupsModel" Version="1.3.32325.1" />
-    <PackageReference Include="log4net" Version="3.5.0" />
+    <PackageReference Include="log4net" Version="3.6.0" />
     <PackageReference Include="NCrontab" Version="3.3.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
