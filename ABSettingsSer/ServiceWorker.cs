@@ -1,5 +1,9 @@
 ﻿using AB.Settings.Model;
+#if NETFRAMEWORK
 using AB.Settings.Model.Entity;
+#else
+using AB.Settings.Model.Entity.Models;
+#endif
 using AB.UsersGroups.Model;
 using NCrontab;
 using System;
