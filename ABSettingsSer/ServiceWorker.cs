@@ -9,7 +9,11 @@ using System.Linq;
 
 namespace AB.Settings.Service
 {
+#if NETFRAMEWORK
     public class ServiceWorker
+#else
+    public class ServiceWorker : AB.Service.ABServiceBase
+#endif
     {
         private log4net.ILog log = null;
 
@@ -31,6 +35,10 @@ namespace AB.Settings.Service
 
             settingsmodel = new ABSettingsModel(true);
             usersgroupsmodel = new ABUsersGroupsModel(true);
+
+#if !NETFRAMEWORK
+            ServiceManager = new AB.Service.ABServiceManager(60, Do);
+#endif
         }
 
         public void Do()
