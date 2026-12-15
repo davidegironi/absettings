@@ -47,7 +47,7 @@ namespace AB.Settings.Service
 
         public void Do()
         {
-            if (nextOccurrence < DateTime.Now || nextOccurrence == null)
+            if (nextOccurrence < DateTime.Now)
             {
                 CrontabSchedule c = CrontabSchedule.Parse(cronTab);
                 nextOccurrence = c.GetNextOccurrence(DateTime.Now, DateTime.Now.AddYears(1));

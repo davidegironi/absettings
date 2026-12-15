@@ -4,9 +4,9 @@
     <RootNamespace>AB.Settings.Service</RootNamespace>
     <OutputType>WinExe</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.30305.0</Version>
-    <AssemblyVersion>1.2.30305.0</AssemblyVersion>
-    <FileVersion>1.2.30305.0</FileVersion>
+    <Version>1.2.32415.0</Version>
+    <AssemblyVersion>1.2.32415.0</AssemblyVersion>
+    <FileVersion>1.2.32415.0</FileVersion>
   </PropertyGroup>
   <ItemGroup>
     <None Include="..\License\LICENSE">
