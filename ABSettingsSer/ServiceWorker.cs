@@ -1,5 +1,9 @@
 ﻿using AB.Settings.Model;
+#if NETFRAMEWORK
 using AB.Settings.Model.Entity;
+#else
+using AB.Settings.Model.Entity.Models;
+#endif
 using AB.UsersGroups.Model;
 using NCrontab;
 using System;
@@ -9,7 +13,11 @@ using System.Linq;
 
 namespace AB.Settings.Service
 {
+#if NETFRAMEWORK
     public class ServiceWorker
+#else
+    public class ServiceWorker : AB.Service.ABServiceBase
+#endif
     {
         private log4net.ILog log = null;
 
@@ -31,11 +39,15 @@ namespace AB.Settings.Service
 
             settingsmodel = new ABSettingsModel(true);
             usersgroupsmodel = new ABUsersGroupsModel(true);
+
+#if !NETFRAMEWORK
+            ServiceManager = new AB.Service.ABServiceManager(60, Do);
+#endif
         }
 
         public void Do()
         {
-            if (nextOccurrence < DateTime.Now || nextOccurrence == null)
+            if (nextOccurrence < DateTime.Now)
             {
                 CrontabSchedule c = CrontabSchedule.Parse(cronTab);
                 nextOccurrence = c.GetNextOccurrence(DateTime.Now, DateTime.Now.AddYears(1));
