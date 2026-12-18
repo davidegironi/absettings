@@ -1,7 +1,7 @@
 About
 ===
 
-**ABSettings** module helps manage applications settings on .NET.
+**ABSettings** provides tools to define, import, and manage application settings.
 
 ## Development
 

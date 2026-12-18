@@ -4,9 +4,9 @@
     <RootNamespace>AB.Settings.Service</RootNamespace>
     <OutputType>WinExe</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32415.0</Version>
-    <AssemblyVersion>1.2.32415.0</AssemblyVersion>
-    <FileVersion>1.2.32415.0</FileVersion>
+    <Version>1.2.32418.0</Version>
+    <AssemblyVersion>1.2.32418.0</AssemblyVersion>
+    <FileVersion>1.2.32418.0</FileVersion>
   </PropertyGroup>
   <ItemGroup>
     <None Include="..\License\LICENSE">
@@ -46,15 +46,12 @@
     <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
   </Target>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.Service" Version="1.2.32305.1" />
-    <PackageReference Include="AvioBrain.UsersGroupsModel" Version="1.3.32325.1" />
+    <PackageReference Include="AvioBrain.Service" Version="1.2.32417.1" />
+    <PackageReference Include="AvioBrain.UsersGroupsModel" Version="1.3.32418.1" />
     <PackageReference Include="log4net" Version="3.6.0" />
-    <PackageReference Include="NCrontab" Version="3.3.1" />
+    <PackageReference Include="NCrontab" Version="3.4.0" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
-    <Reference Include="ABDataModel">
-      <HintPath>..\packages\Ext\ABDataModel\ABDataModel.dll</HintPath>
-    </Reference>
     <Reference Include="System.configuration" />
     <Reference Include="System.Configuration.Install" />
     <Reference Include="System.Management" />
@@ -67,13 +64,13 @@
     <PackageReference Include="System.ServiceProcess.ServiceController" Version="6.0.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="6.0.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="6.0.0" />
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.0" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
-    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.1" />
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.0" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.1" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="InstallerMain.cs">
