@@ -13,6 +13,6 @@
     <Reference Include="Microsoft.CSharp" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.SettingsClient" Version="1.2.32417.1" />
+    <PackageReference Include="AvioBrain.SettingsClient" Version="1.2.32418.1" />
   </ItemGroup>
 </Project>
