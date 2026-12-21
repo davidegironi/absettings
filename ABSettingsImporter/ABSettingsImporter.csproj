@@ -6,9 +6,9 @@
     <UseWindowsForms>true</UseWindowsForms>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
-    <Version>1.2.32418.0</Version>
-    <AssemblyVersion>1.2.32418.0</AssemblyVersion>
-    <FileVersion>1.2.32418.0</FileVersion>
+    <Version>1.2.32420.0</Version>
+    <AssemblyVersion>1.2.32420.0</AssemblyVersion>
+    <FileVersion>1.2.32420.0</FileVersion>
     <Title>Settings Importer</Title>
     <Product>Settings Importer</Product>
     <Authors>Davide Gironi</Authors>
