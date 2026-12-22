@@ -4,10 +4,10 @@
     <LangVersion>8.0</LangVersion>
     <RootNamespace>AB.Settings.Model</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32420.0</Version>
-    <AssemblyVersion>1.2.32420.0</AssemblyVersion>
-    <FileVersion>1.2.32420.0</FileVersion>
-    <PackageVersion>1.2.32420.0</PackageVersion>
+    <Version>1.2.32421.1</Version>
+    <AssemblyVersion>1.2.32421.1</AssemblyVersion>
+    <FileVersion>1.2.32421.1</FileVersion>
+    <PackageVersion>1.2.32421.1</PackageVersion>
     <AssemblyTitle>ABSettingsModel</AssemblyTitle>
     <Title>Settings model</Title>
     <Product>Settings model</Product>
@@ -50,8 +50,8 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.DataModel" Version="1.2.32420.2" />
-    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32420.1" />
+    <PackageReference Include="AvioBrain.DataModel" Version="1.2.32421.2" />
+    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32421.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.Configuration" />
